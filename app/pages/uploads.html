@@ -1,0 +1,244 @@
+<section class="w-full space-y-4 pb-28">
+
+    <header>
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight">Enviar torrent</h1>
+        <p class="text-sm muted mt-1">Compartilhe conteúdo com a comunidade.</p>
+    </header>
+
+    <form id="torrentUploadForm" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.7fr)_minmax(250px,.8fr)] gap-4">
+
+        <div class="min-w-0 space-y-4">
+
+            <!-- LINKS NO TOPO -->
+            <section class="panel rounded-2xl p-4 md:p-5 space-y-4">
+                <div>
+                    <p class="text-[10px] font-bold tracking-widest muted mb-1">LINKS</p>
+                    <h2 class="font-bold">Informações do tracker</h2>
+                    <p class="text-xs muted mt-1">Informe o announce URL e, se houver, o link externo do conteúdo.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <label for="announceUrl" class="text-sm font-semibold">Announce URL</label>
+                    <input type="url" id="announceUrl" name="announceUrl"
+                        placeholder="https://tracker.exemplo/announce"
+                        class="field w-full rounded-xl" autocomplete="url">
+                </div>
+
+                <div class="space-y-2">
+                    <label for="externalLink" class="text-sm font-semibold">Link externo</label>
+                    <input type="url" id="externalLink" name="externalLink"
+                        placeholder="https://..." class="field w-full rounded-xl">
+                </div>
+            </section>
+
+            <!-- ARQUIVO -->
+            <section class="panel rounded-2xl p-4 md:p-5">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <div>
+                        <p class="text-[10px] font-bold tracking-widest muted mb-1">ETAPA 01</p>
+                        <h2 class="font-bold">Arquivo torrent</h2>
+                    </div>
+                    <span class="tag">Opcional</span>
+                </div>
+
+                <label for="torrentFile"
+                    class="group flex flex-col sm:flex-row items-center gap-3 p-4 rounded-xl border border-dashed cursor-pointer text-center sm:text-left transition hover:opacity-80"
+                    style="border-color:var(--border);background:var(--surface-2)">
+
+                    <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center"
+                        style="background:var(--surface-3)">
+                        <i data-lucide="upload-cloud" class="w-5 h-5"
+                            style="color:var(--accent-strong)"></i>
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-semibold break-all" id="torrentFileName">
+                            Nenhum arquivo selecionado
+                        </p>
+                        <p class="text-xs muted mt-1">Selecionar arquivo .torrent</p>
+                    </div>
+
+                    <span class="tag shrink-0">.torrent</span>
+                    <input type="file" id="torrentFile" name="torrentFile"
+                        accept=".torrent" class="hidden">
+                </label>
+            </section>
+
+            <!-- INFORMAÇÕES -->
+            <section class="panel rounded-2xl p-4 md:p-5 space-y-4">
+                <div>
+                    <p class="text-[10px] font-bold tracking-widest muted mb-1">ETAPA 02</p>
+                    <h2 class="font-bold">Informações</h2>
+                </div>
+
+                <div class="space-y-2">
+                    <label for="torrentName" class="text-sm font-semibold">Nome do torrent</label>
+                    <input type="text" id="torrentName" name="name" required
+                        maxlength="180" placeholder="Nome completo do conteúdo"
+                        class="field w-full rounded-xl">
+                </div>
+
+                <div class="space-y-2">
+                    <label for="category" class="text-sm font-semibold">Categoria</label>
+                    <select id="category" name="category" required class="field w-full rounded-xl">
+                        <option value="">Selecionar categoria</option>
+                        <option value="anime">Anime</option>
+                        <option value="anime completo">Anime Completo</option>
+                        <option value="dorama">Dorama</option>
+                        <option value="dorama completo">Dorama Completo</option>
+                        <option value="filme">Filme</option>
+                        <option value="hentai">Hentai</option>
+                        <option value="live action">Live Action</option>
+                        <option value="manga">Mangá</option>
+                        <option value="manga completo">Mangá Completo</option>
+                        <option value="ost">OST</option>
+                        <option value="ova">OVA</option>
+                        <option value="tokusatsu">Tokusatsu</option>
+                    </select>
+                </div>
+
+                <div class="space-y-2">
+                    <label for="teams" class="text-sm font-semibold">Grupo / Fansub</label>
+                    <input type="text" id="teams" name="teams"
+                        placeholder="Nome do grupo" class="field w-full rounded-xl">
+                </div>
+
+                <div class="space-y-2">
+                    <label for="tags" class="text-sm font-semibold">Tags</label>
+                    <input type="text" id="tags" name="tags"
+                        placeholder="1080p, BluRay, H264..." class="field w-full rounded-xl">
+                    <p class="text-xs muted">Separe por vírgulas.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <label for="description" class="text-sm font-semibold">Descrição</label>
+                    <textarea id="description" name="description" rows="4"
+                        placeholder="Informações adicionais..."
+                        class="field w-full rounded-xl resize-y"></textarea>
+                </div>
+            </section>
+
+            <!-- PUBLICAÇÃO -->
+            <section class="panel rounded-2xl p-4 md:p-5">
+                <div class="mb-4">
+                    <p class="text-[10px] font-bold tracking-widest muted mb-1">ETAPA 03</p>
+                    <h2 class="font-bold">Publicação</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                    <label class="subpanel rounded-xl p-3 flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" id="gold" name="gold" value="1"
+                            class="w-4 h-4 shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold">Torrent Gold</p>
+                            <p class="text-xs muted mt-1">Sem taxa por 48 horas.</p>
+                        </div>
+                        <i data-lucide="crown" class="w-4 h-4 muted shrink-0"></i>
+                    </label>
+
+                    <label class="subpanel rounded-xl p-3 flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" id="restricted" name="restricted" value="1"
+                            class="w-4 h-4 shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold">Restrito (+18)</p>
+                            <p class="text-xs muted mt-1">Conteúdo adulto.</p>
+                        </div>
+                        <i data-lucide="lock" class="w-4 h-4 muted shrink-0"></i>
+                    </label>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- COLUNA LATERAL -->
+        <aside class="min-w-0 space-y-4">
+
+            <section class="panel rounded-2xl p-4 md:p-5">
+                <div class="flex items-center gap-2 mb-4">
+                    <i data-lucide="book-open" class="w-4 h-4 muted"></i>
+                    <h2 class="font-bold text-sm">Orientações</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="file" class="w-4 h-4 muted shrink-0"></i>
+                        <p class="text-sm muted">Arquivo .torrent opcional.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="text" class="w-4 h-4 muted shrink-0"></i>
+                        <p class="text-sm muted">Use nomes claros.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="folder" class="w-4 h-4 muted shrink-0"></i>
+                        <p class="text-sm muted">Selecione a categoria correta.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="tags" class="w-4 h-4 muted shrink-0"></i>
+                        <p class="text-sm muted">Adicione tags relevantes.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel rounded-2xl p-4 md:p-5">
+                <div class="flex items-center gap-2 mb-4">
+                    <i data-lucide="shield-check" class="w-4 h-4 muted"></i>
+                    <h2 class="font-bold text-sm">Aprovação</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold"
+                            style="background:var(--surface-3)">1</span>
+                        <p class="text-sm">Envio do conteúdo</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold"
+                            style="background:var(--surface-3)">2</span>
+                        <p class="text-sm">Análise da equipe</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold"
+                            style="background:var(--surface-3)">3</span>
+                        <p class="text-sm">Publicação</p>
+                    </div>
+                </div>
+
+                <div class="subpanel rounded-xl p-3 mt-4 flex items-center gap-2">
+                    <i data-lucide="clock" class="w-4 h-4 muted shrink-0"></i>
+                    <p class="text-xs muted">Aguarde a aprovação.</p>
+                </div>
+            </section>
+
+            <section class="subpanel rounded-2xl p-4">
+                <div class="flex items-center gap-2 mb-2">
+                    <i data-lucide="info" class="w-4 h-4 muted"></i>
+                    <p class="text-sm font-semibold">Sobre o envio</p>
+                </div>
+                <p class="text-xs muted leading-relaxed">
+                    Os dados serão registrados para análise. O arquivo poderá ser enviado posteriormente.
+                </p>
+            </section>
+
+        </aside>
+    </form>
+
+    <div id="uploadFeedback"
+        class="hidden p-4 rounded-xl border text-sm"
+        role="status" aria-live="polite"></div>
+
+</section>
+
+<!-- BOTÃO FIXO RESPONSIVO -->
+<div class="fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--border)] bg-[var(--card-bg)]/95 backdrop-blur-xl p-3 md:px-6 md:py-4">
+    <div class="mx-auto flex max-w-[1480px] items-center justify-between gap-3">
+        <p class="hidden sm:block text-xs muted">Revise os dados antes de enviar.</p>
+
+        <button type="submit" form="torrentUploadForm" id="submitTorrent"
+            class="w-full sm:w-auto sm:min-w-[210px] min-h-12 px-6 rounded-xl inline-flex items-center justify-center gap-2 font-semibold text-white shadow-lg transition hover:brightness-110 active:scale-[.98] disabled:opacity-60 disabled:cursor-not-allowed"
+            style="background:var(--accent-strong, #5864be)">
+            <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+            Enviar torrent
+        </button>
+    </div>
+</div>

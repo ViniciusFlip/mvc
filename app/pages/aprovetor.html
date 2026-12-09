@@ -1,0 +1,270 @@
+
+<section id="aprovacaoTorrents" class="space-y-6">
+
+    <!-- CABEÇALHO -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+        <div>
+            <div class="flex items-center gap-2 text-xs text-zinc-500 mb-2">
+                <span>OMDA</span>
+                <span>/</span>
+                <span>Gerenciamento</span>
+                <span>/</span>
+                <span class="text-[#929cff]">Aprovação de Torrents</span>
+            </div>
+
+            <h2 class="text-2xl font-bold text-white">
+                Aprovação de Torrents
+            </h2>
+
+            <p class="text-sm text-zinc-400 mt-1">
+                Revise e gerencie os torrents enviados pelos usuários.
+            </p>
+        </div>
+
+        <button id="refreshApprovalTorrents"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl
+            bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-zinc-200 transition">
+
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            Atualizar
+        </button>
+
+    </div>
+
+    <!-- RESUMO -->
+    <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+
+        <!-- TOTAL -->
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-zinc-400">Total de torrents</span>
+                <i data-lucide="database" class="w-4 h-4 text-zinc-500"></i>
+            </div>
+
+            <strong id="approvalCountTotal"
+                class="block text-2xl font-bold text-white mt-3">
+                0
+            </strong>
+        </div>
+
+        <!-- PENDENTES -->
+        <div class="rounded-2xl border border-yellow-500/20 bg-yellow-500/[0.04] p-4">
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-yellow-400">Pendentes</span>
+                <i data-lucide="clock" class="w-4 h-4 text-yellow-400"></i>
+            </div>
+
+            <strong id="approvalCountPending"
+                class="block text-2xl font-bold text-yellow-400 mt-3">
+                0
+            </strong>
+        </div>
+
+        <!-- APROVADOS -->
+        <div class="rounded-2xl border border-green-500/20 bg-green-500/[0.04] p-4">
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-green-400">Aprovados</span>
+                <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+            </div>
+
+            <strong id="approvalCountApproved"
+                class="block text-2xl font-bold text-green-400 mt-3">
+                0
+            </strong>
+        </div>
+
+        <!-- REJEITADOS -->
+        <div class="rounded-2xl border border-red-500/20 bg-red-500/[0.04] p-4">
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-red-400">Rejeitados</span>
+                <i data-lucide="x-circle" class="w-4 h-4 text-red-400"></i>
+            </div>
+
+            <strong id="approvalCountRejected"
+                class="block text-2xl font-bold text-red-400 mt-3">
+                0
+            </strong>
+        </div>
+
+    </div>
+
+    <!-- ÁREA DA TABELA -->
+    <div class="rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
+
+        <!-- TOPO -->
+        <div class="p-4 sm:p-5 border-b border-white/10 space-y-4">
+
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+
+                <div>
+                    <h3 class="font-semibold text-white">
+                        Torrents cadastrados
+                    </h3>
+
+                    <p class="text-xs text-zinc-500 mt-1">
+                        Consulte os envios e gerencie as aprovações.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2">
+
+                    <!-- BUSCA -->
+                    <div class="relative">
+                        <i data-lucide="search"
+                            class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500"></i>
+
+                        <input
+                            id="approvalTorrentSearch"
+                            type="search"
+                            placeholder="Buscar torrent..."
+                            class="w-full sm:w-64 pl-9 pr-3 py-2.5 rounded-xl
+                            bg-black/20 border border-white/10 text-sm text-white
+                            placeholder:text-zinc-600 outline-none focus:border-[#5864be]">
+                    </div>
+
+                    <!-- FILTRO -->
+                    <select id="approvalTorrentFilter"
+                        class="px-3 py-2.5 rounded-xl bg-[#171717]
+                        border border-white/10 text-sm text-zinc-300 outline-none
+                        focus:border-[#5864be]">
+
+                        <option value="all">Todos os status</option>
+                        <option value="pending">Pendentes</option>
+                        <option value="approved">Aprovados</option>
+                        <option value="rejected">Rejeitados</option>
+                        <option value="legacy">Sem status</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- FILTROS RÁPIDOS -->
+            <div class="flex flex-wrap gap-2">
+
+                <button type="button"
+                    data-approval-filter="all"
+                    class="px-3 py-1.5 rounded-lg bg-[#5864be]/20
+                    border border-[#5864be]/30 text-[#aeb6ff] text-xs font-medium">
+                    Todos
+                </button>
+
+                <button type="button"
+                    data-approval-filter="pending"
+                    class="px-3 py-1.5 rounded-lg bg-yellow-500/10
+                    border border-yellow-500/20 text-yellow-400 text-xs font-medium">
+                    Pendentes
+                </button>
+
+                <button type="button"
+                    data-approval-filter="approved"
+                    class="px-3 py-1.5 rounded-lg bg-green-500/10
+                    border border-green-500/20 text-green-400 text-xs font-medium">
+                    Aprovados
+                </button>
+
+                <button type="button"
+                    data-approval-filter="rejected"
+                    class="px-3 py-1.5 rounded-lg bg-red-500/10
+                    border border-red-500/20 text-red-400 text-xs font-medium">
+                    Rejeitados
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- TABELA -->
+        <div class="overflow-x-auto">
+
+            <table class="w-full min-w-[1100px] text-left text-sm">
+
+                <thead class="bg-white/[0.03] text-xs text-zinc-500 uppercase tracking-wider">
+
+                    <tr>
+                        <th class="px-5 py-4 font-medium">Torrent</th>
+                        <th class="px-5 py-4 font-medium">Categoria</th>
+                        <th class="px-5 py-4 font-medium">Grupo</th>
+                        <th class="px-5 py-4 font-medium">Uploader</th>
+                        <th class="px-5 py-4 font-medium">Tipo</th>
+                        <th class="px-5 py-4 font-medium">Enviado em</th>
+                        <th class="px-5 py-4 font-medium">Status</th>
+                        <th class="px-5 py-4 font-medium text-right">Ações</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="approvalTorrentList">
+
+                    <!-- CARREGAMENTO -->
+                    <tr>
+                        <td colspan="8" class="px-5 py-16 text-center">
+
+                            <div class="flex flex-col items-center gap-3 text-zinc-500">
+
+                                <i data-lucide="loader-circle"
+                                    class="w-6 h-6 animate-spin"></i>
+
+                                <span class="text-sm">
+                                    Carregando torrents...
+                                </span>
+
+                            </div>
+
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- RODAPÉ -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between
+            gap-3 px-5 py-4 border-t border-white/10">
+
+            <span id="approvalTorrentTotal"
+                class="text-xs text-zinc-500">
+                0 registros
+            </span>
+
+            <div class="flex items-center gap-2">
+
+                <button id="approvalPreviousPage"
+                    type="button"
+                    disabled
+                    class="p-2 rounded-lg bg-white/5 text-zinc-600
+                    disabled:opacity-40">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+
+                <span id="approvalPageInfo"
+                    class="text-xs text-zinc-500">
+                    Página 1
+                </span>
+
+                <button id="approvalNextPage"
+                    type="button"
+                    disabled
+                    class="p-2 rounded-lg bg-white/5 text-zinc-600
+                    disabled:opacity-40">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MENSAGEM -->
+    <p id="approvalTorrentMessage"
+        class="text-sm text-zinc-400"
+        aria-live="polite">
+    </p>
+
+</section>

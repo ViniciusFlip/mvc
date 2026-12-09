@@ -1,0 +1,527 @@
+
+<style>
+/* HEADER OMDA */
+#headerContainer {
+  width: 100%;
+  color: var(--text);
+}
+
+#headerContainer .header-main {
+  container-type: inline-size;
+  container-name: header;
+}
+
+/* LOGO */
+#headerContainer #logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#headerContainer #logo img {
+  display: block;
+  width: auto;
+  height: 44px;
+  object-fit: contain;
+}
+
+.minimal .user-content-box,
+.minimal #logo {
+  display: none !important;
+}
+
+/* BUSCA */
+#headerContainer .header-search {
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+#headerContainer .header-search::placeholder {
+  color: var(--text-muted);
+  opacity: .75;
+}
+
+#headerContainer .header-search:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+  outline: none;
+}
+
+/* NAVEGAÇÃO */
+#headerContainer .header-nav-link,
+#headerContainer .nav-item {
+  color: var(--text-muted);
+  transition: .2s ease;
+  cursor: pointer;
+}
+
+#headerContainer .header-nav-link:hover,
+#headerContainer .nav-item:hover {
+  color: var(--primary);
+}
+
+/* CONTROLES */
+#headerContainer .header-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px;
+  /* border: 1px solid var(--border); */
+  border-radius: 28px;
+  /* background: var(--surface); */
+  backdrop-filter: blur(20px);
+}
+
+/* BOTÕES */
+#headerContainer .header-action,
+#headerContainer [data-acao="alternar-tema"] {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#headerContainer .header-action:hover,
+#headerContainer [data-acao="alternar-tema"]:hover {
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+#headerContainer [data-acao="alternar-tema"] i {
+  width: 19px;
+  height: 19px;
+}
+
+/* NOTIFICAÇÕES */
+#headerContainer #notificationDropdown {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+  backdrop-filter: blur(20px);
+}
+
+#headerContainer #notificationDropdown h3 {
+  color: var(--text);
+}
+
+#headerContainer #notificationList {
+  max-height: 350px;
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* USUÁRIO */
+#headerContainer #userMenuBtn {
+  color: var(--text);
+}
+
+#headerContainer #userMenuBtn:hover {
+  background: var(--surface-2);
+}
+
+#headerContainer #userMenuBtn img {
+  border-color: var(--border);
+}
+
+/* ESTATÍSTICAS */
+#headerContainer .header-stats {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.2vw, 20px);
+  flex-shrink: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+#headerContainer .header-stat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+#headerContainer .header-stat-value {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+}
+
+#headerContainer .header-stat-label {
+  display: block;
+  margin-top: 3px;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+#headerContainer .header-stat-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* TRANSIÇÕES */
+#headerContainer,
+#headerContainer * {
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-duration: .2s;
+}
+
+/* DESKTOP */
+@media (min-width: 1280px) {
+  #headerContainer .header-stats {
+    display: flex;
+  }
+
+  #headerContainer #logo {
+    display: flex;
+  }
+
+}
+
+/* COMPACTAÇÃO */
+@container header (max-width: 1450px) {
+  #headerContainer .header-stat-label {
+    display: none;
+  }
+
+  #headerContainer .header-stats {
+    gap: 10px;
+  }
+
+  #headerContainer .header-stat {
+    gap: 4px;
+  }
+
+  #headerContainer .header-stat-icon {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@container header (max-width: 1250px) {
+  #headerContainer .header-stats {
+    gap: 8px;
+  }
+
+  #headerContainer .header-stat-icon {
+    display: none;
+  }
+
+  #headerContainer .header-stat-value {
+    font-size: 11px;
+  }
+  
+}
+
+@container header (max-width: 1100px) {
+  #headerContainer .header-stats {
+    display: none;
+  }
+}
+
+/* CORES */
+#headerContainer #headerUserRatio {
+  color: #10b981 !important;
+}
+
+#headerContainer #headerUserOtabils {
+  color: #f59e0b !important;
+}
+
+#headerContainer #headerUserUpload {
+  color: #06b6d4 !important;
+}
+
+#headerContainer #headerUserDownload {
+  color: #ef4444 !important;
+}
+
+#headerContainer .header-stat:nth-child(1) .header-stat-icon {
+  color: #10b981 !important;
+}
+
+#headerContainer .header-stat:nth-child(2) .header-stat-icon {
+  color: #f59e0b !important;
+}
+
+#headerContainer .header-stat:nth-child(3) .header-stat-icon {
+  color: #06b6d4 !important;
+}
+
+#headerContainer .header-stat:nth-child(4) .header-stat-icon {
+  color: #ef4444 !important;
+}
+
+#headerContainer .header-stat-label {
+  color: var(--text-muted) !important;
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  #headerContainer .header-controls {
+    gap: 2px;
+    padding: 4px;
+    border-radius: 20px;
+  }
+
+  #headerContainer .header-action,
+  #headerContainer [data-acao="alternar-tema"] {
+    width: 36px;
+    height: 36px;
+    border-radius: 14px;
+  }
+
+  #headerContainer #logo img {
+    height: 38px;
+  }
+  .cadastro-p{
+    display:none;
+  }
+}
+
+/* CONTROLE DE VISIBILIDADE DA AUTENTICAÇÃO */
+#headerContainer [data-auth].hidden {
+  display: none !important;
+}
+/* HEADER SOBREPOSTO AO HERO */
+#headerContainer {
+ 
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 100;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background .3s ease,
+    backdrop-filter .3s ease,
+    border-color .3s ease;
+}
+
+/* DEPOIS DO HERO */
+#headerContainer.is-scrolled {
+  background: var(--surface);
+  border-bottom-color: var(--border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+@media(max-width:1200px){
+  nav.hor-nav{
+    display:none;
+  }
+}
+
+</style>
+
+<!-- HEADER -->
+<header id="headerContainer" class="relative z-40 w-full">
+
+  <!-- INFORMAÇÕES DO USUÁRIO -->
+  <div class="absolute left-0 top-0 text-left">
+    <div id="userMenuMail"
+         class="hidden text-xs text-[var(--text-muted)]">
+    </div>
+  </div>
+
+  <!-- LINHA PRINCIPAL -->
+  <div class="header-main flex min-h-20 items-center justify-between gap-3 px-4">
+
+    <!-- MENU MOBILE: SOMENTE LOGADOS -->
+    <button
+      type="button"
+      data-auth="logged"
+      class="header-action hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl xl:hidden"
+      onclick="toggleSidebar()"
+      aria-label="Abrir menu"
+    >
+      <i data-lucide="menu" class="h-5 w-5"></i>
+    </button>
+
+    <!-- LOGO -->
+    <div id="logo" class="flex shrink-0 items-center justify-center">
+      <a href="/" aria-label="Portal OMDA">
+        <img
+          src="assets/images/ft-logo-dark.png"
+          alt="Portal OMDA"
+          class="h-12"
+        >
+      </a>
+    </div>
+ 
+    <nav
+ 
+  data-auth="logged"
+  class="hor-nav hidden shrink-0 items-center gap-4 xl:flex"
+>
+  <div class="nav-item" data-page="home">
+        <span>Início</span>
+      </div>    
+<div class="nav-item" data-page="mangas">
+        <span>Mangás</span>
+      </div>
+
+     
+    </nav>
+
+    <!-- AÇÕES -->
+    <div class="flex shrink-0 items-center justify-center gap-1.5 md:ml-1">
+
+      <!-- CRIAR CONTA: VISITANTES -->
+<a
+  href="./auth/"
+  data-auth="guest"
+  class="cadastro-p items-center gap-2 text-sm text-[var(--text-muted)] transition hover:text-[var(--primary)] no-underline"
+>
+  <span class="h-2 w-2 rounded-full bg-[var(--primary)]"></span>
+  <span>Junte-se à tripulação</span>
+</a>
+
+      <!-- CONTROLES -->
+      <div class="header-controls">
+
+        <!-- TEMA: TODOS -->
+        <button
+          class="hidden"
+          data-auth="logged"
+          type="button"
+          data-acao="alternar-tema"
+          title="Alternar tema"
+          aria-label="Alternar tema"
+        >
+          <i data-lucide="sun-moon"></i>
+        </button>
+
+        <!-- NOTIFICAÇÕES: SOMENTE LOGADOS -->
+        <div class="relative hidden" data-auth="logged">
+
+          <button
+            id="notificationBtn"
+            type="button"
+            class="header-action relative flex h-10 w-10 items-center justify-center rounded-xl"
+            aria-label="Notificações"
+          >
+            <i data-lucide="bell" class="h-5 w-5"></i>
+
+            <span
+              id="notificationCount"
+              class="absolute -right-1 -top-1 rounded-full bg-red-500 px-2 text-xs text-white"
+            >0</span>
+          </button>
+
+          <!-- DROPDOWN -->
+          <div
+            id="notificationDropdown"
+            class="absolute right-0 z-50 mt-3 hidden max-h-[calc(100vh-100px)] w-80 overflow-y-auto rounded-[24px] border p-4 shadow-2xl xl:p-6"
+          >
+            <h3 class="mb-3 font-bold">
+              Notificações
+            </h3>
+
+            <div id="notificationList" class="space-y-3">
+              <!-- Notificações entram aqui -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- MENU DA CONTA: SOMENTE LOGADOS -->
+        <div class="relative hidden" data-auth="logged">
+
+          <button
+            id="accountMenuBtn"
+            type="button"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 transition hover:border-[#8994ed]"
+            aria-label="Minha conta"
+            aria-expanded="false"
+            onclick="
+              const menu = document.getElementById('accountDropdown');
+              const aberto = !menu.classList.contains('hidden');
+              menu.classList.toggle('hidden');
+              this.setAttribute('aria-expanded', String(!aberto));
+            "
+          >
+            <img
+              src="https://i.pravatar.cc/100?img=12"
+              alt="Minha conta"
+              class="h-9 w-9 rounded-full object-cover"
+            >
+          </button>
+
+          <!-- DROPDOWN DA CONTA -->
+          <div
+            id="accountDropdown"
+            class="absolute right-0 z-50 mt-3 hidden w-52 overflow-hidden rounded-2xl border border-white/10 bg-[#18181b] p-2 shadow-2xl"
+          >
+
+            <button
+              type="button"
+              onclick="
+                loadPage('perfil');
+                document.getElementById('accountDropdown').classList.add('hidden');
+              "
+              class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-white hover:bg-white/10"
+            >
+              <i data-lucide="user-round" class="h-4 w-4"></i>
+              Minha conta
+            </button>
+
+            <div class="my-1 border-t border-white/10"></div>
+
+            <button
+              type="button"
+              data-action="logout"
+              class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-red-400 transition hover:bg-red-500/10"
+            >
+              <i data-lucide="log-out" class="h-4 w-4"></i>
+              Sair
+            </button>
+
+          </div>
+        </div>
+
+        <!-- ENTRAR: VISITANTES -->
+        <a
+          href="./auth/"
+          data-auth="guest"
+          class="group relative inline-flex h-[42px] items-center no-underline"
+        >
+          <span class="absolute inset-0 -skew-x-[14deg] rounded-[11px] bg-[#0b2cff]"></span>
+
+          <span class="relative z-10 flex h-full items-center gap-3 px-3">
+            <span class="text-[14px] font-light leading-none text-white">
+              Entrar
+            </span>
+
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-black">
+              <i data-lucide="arrow-up-right" class="h-4 w-4 text-white"></i>
+            </span>
+          </span>
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</header>

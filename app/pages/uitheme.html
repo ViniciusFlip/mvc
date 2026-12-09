@@ -1,0 +1,266 @@
+
+
+
+ <div class="grid grid-cols-1 md:grid-cols-[1fr_2fr_2fr] gap-6">
+
+    <div><!-- Coluna 1 (menor) --></div>
+
+    <div>
+
+<div class="xl:p-6 space-y-6">
+<div class="app-shell">
+
+    <header class="topbar flex items-center justify-between gap-5 mb-7">
+        <div>
+            <div class="flex items-center gap-2 mb-1">
+                <div class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-white"
+                    style="background:var(--accent-strong)">S</div>
+                <span class="font-bold tracking-tight text-lg">Studio UI</span>
+                <span class="tag">THEME LAB</span>
+            </div>
+            <p class="text-xs muted">Pré-visualização do Design System</p>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs muted">
+            <span class="flex items-center gap-2">
+                <span class="dot"></span>
+                Preview ativo
+            </span>
+            <span id="saveStatus" class="rounded-full px-3 py-2"
+                style="background:var(--surface-2)">Carregando...</span>
+        </div>
+    </header>
+
+    <section class="panel p-5 md:p-6 mb-6">
+        <div class="flex flex-wrap justify-between items-start gap-4 mb-5">
+            <div>
+                <p class="text-xs font-bold tracking-widest muted mb-1">PERSONALIZAÇÃO</p>
+                <h1 class="text-xl font-bold">Aparência do sistema</h1>
+                <p class="text-sm muted mt-1">Escolha o tema e ajuste a intensidade das superfícies.</p>
+            </div>
+            <div class="text-right">
+                <p class="text-xs muted mb-1">Seleção atual</p>
+                <p id="selectionLabel" class="text-sm font-bold">Escuro · Cinza padrão</p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+            <button class="theme-choice selected" id="darkChoice" type="button" aria-pressed="true">
+                <div class="theme-preview" style="background:#202124">
+                    <span style="background:#292b2f"></span>
+                    <span style="background:#32353a"></span>
+                    <span style="background:#3b3f45"></span>
+                </div>
+                <span class="block text-sm font-bold">Escuro</span>
+                <span class="block text-xs muted mt-1">Cinza escuro</span>
+            </button>
+
+            <button class="theme-choice" id="lightChoice" type="button" aria-pressed="false">
+                <div class="theme-preview" style="background:#e9ebef">
+                    <span style="background:#f3f4f6"></span>
+                    <span style="background:#e8eaee"></span>
+                    <span style="background:#dfe2e7"></span>
+                </div>
+                <span class="block text-sm font-bold">Claro</span>
+                <span class="block text-xs muted mt-1">Claro suave</span>
+            </button>
+        </div>
+
+        <div class="subpanel p-4">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+                <div>
+                    <p class="text-sm font-semibold">Intensidade das cores</p>
+                    <p class="text-xs muted mt-1">Selecione uma das três variações do tema.</p>
+                </div>
+                <span id="toneLabel" class="tag">Cinza padrão</span>
+            </div>
+
+            <div class="flex items-center gap-5">
+                <div class="flex items-center gap-4" id="swatches" aria-label="Intensidade do tema">
+                    <button class="swatch" data-cor="preto" aria-label="Preto intenso"
+                        title="Preto intenso" style="background:#090a0c" aria-pressed="false"></button>
+                    <button class="swatch selected" data-cor="cinza" aria-label="Cinza padrão"
+                        title="Cinza padrão" style="background:#202124" aria-pressed="true"></button>
+                    <button class="swatch" data-cor="grafite" aria-label="Grafite"
+                        title="Grafite" style="background:#454b53" aria-pressed="false"></button>
+                </div>
+                <div class="text-xs muted leading-relaxed" id="toneDescription">
+                    Equilíbrio entre contraste e conforto visual.
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap justify-between items-center gap-3 mt-4">
+            <p class="text-xs muted">A alteração é aplicada imediatamente ao sistema.</p>
+            <button class="btn btn-quiet" id="resetBtn" type="button">Restaurar padrão</button>
+        </div>
+    </section>
+
+    <div class="layout grid gap-6" style="grid-template-columns:220px minmax(0,1fr)">
+        <aside class="sidebar panel p-4 h-fit">
+            <p class="text-xs font-bold tracking-widest muted px-3 mb-3">WORKSPACE</p>
+            <nav class="space-y-1">
+                <div class="nav-item active">▦ <span>Visão geral</span></div>
+                <div class="nav-item">▤ <span>Projetos</span></div>
+                <div class="nav-item">◷ <span>Atividades</span></div>
+                <div class="nav-item">♧ <span>Equipe</span></div>
+            </nav>
+            <div class="border-t mt-5 pt-4" style="border-color:var(--border)">
+                <p class="text-xs font-bold tracking-widest muted px-3 mb-3">PREFERÊNCIAS</p>
+                <div class="nav-item">⚙ <span>Configurações</span></div>
+                <div class="nav-item">◐ <span>Aparência</span></div>
+            </div>
+            <div class="subpanel p-3 mt-6">
+                <p class="text-xs font-semibold mb-1">Design System</p>
+                <p class="text-xs muted">Tema sincronizável com Firebase.</p>
+            </div>
+        </aside>
+
+        <main class="space-y-6 min-w-0">
+            <section class="grid cards grid-cols-3 gap-4">
+                <div class="panel p-4">
+                    <p class="text-xs muted">Projetos ativos</p>
+                    <div class="flex items-end justify-between mt-3">
+                        <strong class="text-2xl">24</strong>
+                        <span class="tag">+12,8%</span>
+                    </div>
+                    <p class="text-xs muted mt-2">Em relação ao mês passado</p>
+                </div>
+                <div class="panel p-4">
+                    <p class="text-xs muted">Tarefas concluídas</p>
+                    <div class="flex items-end justify-between mt-3">
+                        <strong class="text-2xl">186</strong>
+                        <span class="tag">+8,4%</span>
+                    </div>
+                    <p class="text-xs muted mt-2">Neste período</p>
+                </div>
+                <div class="panel p-4">
+                    <p class="text-xs muted">Horas registradas</p>
+                    <div class="flex items-end justify-between mt-3">
+                        <strong class="text-2xl">32h</strong>
+                        <span style="color:var(--success)" class="text-xs font-semibold">No ritmo</span>
+                    </div>
+                    <p class="text-xs muted mt-2">Meta semanal: 40 horas</p>
+                </div>
+            </section>
+
+            <section class="grid cards grid-cols-2 gap-4">
+                <div class="panel p-5">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h2 class="font-bold">Atividade semanal</h2>
+                            <p class="text-xs muted mt-1">Resumo de produtividade</p>
+                        </div>
+                        <button class="btn">Esta semana⌄</button>
+                    </div>
+                    <div class="flex items-end gap-3 h-32 pt-3">
+                        <div class="flex-1 rounded-t-md" style="height:42%;background:var(--surface-3)"></div>
+                        <div class="flex-1 rounded-t-md" style="height:66%;background:var(--surface-3)"></div>
+                        <div class="flex-1 rounded-t-md" style="height:52%;background:var(--accent)"></div>
+                        <div class="flex-1 rounded-t-md" style="height:82%;background:var(--surface-3)"></div>
+                        <div class="flex-1 rounded-t-md" style="height:62%;background:var(--surface-3)"></div>
+                        <div class="flex-1 rounded-t-md" style="height:95%;background:var(--accent-strong)"></div>
+                        <div class="flex-1 rounded-t-md" style="height:48%;background:var(--surface-3)"></div>
+                    </div>
+                    <div class="flex justify-between text-xs muted mt-3">
+                        <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+                    </div>
+                </div>
+
+                <div class="panel p-5">
+                    <div class="flex justify-between items-center mb-5">
+                        <div>
+                            <h2 class="font-bold">Progresso do projeto</h2>
+                            <p class="text-xs muted mt-1">Website institucional</p>
+                        </div>
+                        <span class="tag">Em andamento</span>
+                    </div>
+                    <div class="flex justify-between text-sm mb-2">
+                        <span class="muted">Conclusão geral</span>
+                        <strong>68%</strong>
+                    </div>
+                    <div class="progress"><span style="width:68%"></span></div>
+                    <div class="space-y-4 mt-6">
+                        <div class="flex justify-between text-xs"><span class="muted">Design</span><strong>100%</strong></div>
+                        <div class="progress"><span style="width:100%"></span></div>
+                        <div class="flex justify-between text-xs"><span class="muted">Desenvolvimento</span><strong>68%</strong></div>
+                        <div class="progress"><span style="width:68%"></span></div>
+                        <div class="flex justify-between text-xs"><span class="muted">Revisão</span><strong>20%</strong></div>
+                        <div class="progress"><span style="width:20%"></span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel p-5">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+                    <div>
+                        <h2 class="font-bold">Componentes do sistema</h2>
+                        <p class="text-xs muted mt-1">Elementos adaptados ao tema ativo.</p>
+                    </div>
+                    <button class="btn btn-primary">＋ Novo item</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 mb-5">
+                    <button class="btn btn-primary">Ação principal</button>
+                    <button class="btn">Secundário</button>
+                    <button class="btn btn-quiet">Discreto</button>
+                    <button class="btn" disabled style="opacity:.45;cursor:not-allowed">Desabilitado</button>
+                    <span class="tag">Ativo</span>
+                    <span class="tag" style="background:rgba(54,184,137,.13);color:var(--success)">Concluído</span>
+                    <span class="tag" style="background:rgba(231,173,85,.13);color:var(--warning)">Pendente</span>
+                </div>
+                <div class="grid cards grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold muted mb-2" for="demoInput">Campo de texto</label>
+                        <input class="field" id="demoInput" placeholder="Digite alguma informação...">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold muted mb-2" for="demoSelect">Seleção</label>
+                        <select class="field" id="demoSelect">
+                            <option>Selecionar opção</option>
+                            <option>Opção A</option>
+                            <option>Opção B</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel overflow-hidden">
+                <div class="p-5 flex justify-between items-center">
+                    <div>
+                        <h2 class="font-bold">Atividades recentes</h2>
+                        <p class="text-xs muted mt-1">Últimas atualizações do workspace</p>
+                    </div>
+                    <button class="btn">Ver todas</button>
+                </div>
+                <div class="table-row muted font-semibold">
+                    <span>Atividade</span><span>Responsável</span><span>Status</span>
+                </div>
+                <div class="table-row">
+                    <span>Atualização da interface</span><span class="muted">Marina Costa</span>
+                    <span style="color:var(--success)">Concluído</span>
+                </div>
+                <div class="table-row">
+                    <span>Revisão de componentes</span><span class="muted">Lucas Mendes</span>
+                    <span style="color:var(--warning)">Em análise</span>
+                </div>
+                <div class="table-row">
+                    <span>Documentação do projeto</span><span class="muted">Ana Souza</span>
+                    <span style="color:var(--accent)">Em andamento</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="text-center text-xs muted py-7">
+        Theme Studio · Design System · Firebase Firestore
+    </footer>
+</div>
+
+   
+    <div>
+
+        
+    <div><!-- Coluna 1 (menor) --></div>
+
+    <div>
+ <div>

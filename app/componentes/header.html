@@ -1,0 +1,211 @@
+
+<!-- HEADER OMDA -->
+<header class="relative z-40 w-full ">
+
+    <div class="flex min-h-16 w-full items-center justify-between gap-3 px-3 md:min-h-20 md:px-5">
+
+       
+
+        <!-- TOGGLE SIDEBAR MOBILE -->
+        <button
+            type="button"
+            data-auth="logged"
+        
+            data-display="inline-flex"
+            onclick="toggleSidebar()"
+            aria-label="Abrir menu"
+            class="h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[var(--text-muted)] hover:bg-[var(--surface-2)]">
+
+            <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+
+        <!-- LOGO -->
+        <a href="/" aria-label="Portal OMDA"
+            class="flex shrink-0 items-center justify-center">
+
+            <img
+                src="assets/images/ft-logo-dark.png"
+                alt="Portal OMDA"
+                class="h-9 w-auto object-contain md:h-12">
+        </a>
+
+        <!-- MENU DESKTOP -->
+        <nav
+            data-auth="logged"
+            data-device="desktop"
+            data-display="flex"
+            class="flex flex-1 items-center justify-center gap-5">
+
+            <a href="#" data-page="whome"
+                class="text-sm text-[var(--text-muted)] hover:text-[var(--primary)]">
+                Início
+            </a>
+
+            <a href="#mangas" data-page="mangas"
+                class="text-sm text-[var(--text-muted)] hover:text-[var(--primary)]">
+                Mangás
+            </a>
+
+            <a href="#torrents" data-page="torrents"
+                class="text-sm text-[var(--text-muted)] hover:text-[var(--primary)]">
+                Torrents
+            </a>
+
+            <a href="#forum" data-page="forum"
+                class="text-sm text-[var(--text-muted)] hover:text-[var(--primary)]">
+                Fórum
+            </a>
+
+            <a href="#tracker" data-page="tracker"
+                class="text-sm text-[var(--text-muted)] hover:text-[var(--primary)]">
+                Tracker
+            </a>
+
+        </nav>
+
+        <!-- ESTATÍSTICAS DESKTOP -->
+        
+<div
+    data-auth="logged"
+    data-device="desktop"
+    data-display="flex"
+    class="items-center gap-2 border-l border-[var(--border)] pl-4">
+
+    <i data-lucide="cloud-upload"
+       class="h-4 w-4 text-emerald-400"></i>
+
+    <div>
+        <span
+            data-user-uploads
+            class="block text-sm font-bold text-emerald-400">
+            0
+        </span>
+
+        <span class="block text-[9px] uppercase tracking-wider text-[var(--text-muted)]">
+            Uploads
+        </span>
+    </div>
+
+</div>
+
+        <!-- CONTROLES -->
+        <div class="flex shrink-0 items-center gap-2 border-l border-[var(--border)] pl-3">
+
+            
+<!-- NOTIFICAÇÕES -->
+<div
+    data-auth="logged"
+    data-display="block"
+    class="relative">
+
+    <button
+        id="notificationBtn"
+        type="button"
+        aria-label="Notificações"
+        aria-expanded="false"
+        class="relative flex h-10 w-10 items-center justify-center rounded-xl text-[var(--text)] hover:bg-[var(--surface-2)]">
+
+        <i data-lucide="bell" class="h-5 w-5 text-white"></i>
+
+        <span
+            data-notification-count
+            class="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white">
+            0
+        </span>
+    </button>
+
+    <div
+        id="notificationDropdown"
+        class="absolute right-0 z-50 mt-3 hidden max-h-[calc(100vh-100px)] w-80 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-2xl">
+
+        <h3 class="mb-3 font-bold text-[var(--text)]">
+            Notificações
+        </h3>
+
+        <div data-notification-list class="space-y-3"></div>
+
+    </div>
+</div>
+
+            <!-- CONTA -->
+            <div
+                data-auth="logged"
+                data-display="block"
+                class="relative">
+
+                <button
+                    type="button"
+                    aria-label="Minha conta"
+                    class="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)]"
+                    onclick="
+                        const menu = this.parentElement.querySelector('[data-account-dropdown]');
+                        menu.classList.toggle('hidden');
+                    ">
+
+                    <img
+                        src="assets/images/avatar.png"
+                        alt="Minha conta"
+                        data-user-photo
+                        class="h-9 w-9 rounded-full object-cover">
+                </button>
+
+                <div
+                    data-account-dropdown
+                    class="absolute right-0 z-50 mt-3 hidden w-52 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-2xl">
+
+                    <button
+                        type="button"
+                        onclick="
+                            loadPage('perfil');
+                            this.closest('[data-account-dropdown]').classList.add('hidden');
+                        "
+                        class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-[var(--text)] hover:bg-[var(--surface-2)]">
+
+                        <i data-lucide="user-round" class="h-4 w-4"></i>
+                        Minha conta
+                    </button>
+
+                    <div class="my-1 border-t border-[var(--border)]"></div>
+
+                    <button
+                        type="button"
+                        data-action="logout"
+                        class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-red-400 hover:bg-red-500/10">
+
+                        <i data-lucide="log-out" class="h-4 w-4"></i>
+                        Sair
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- CADASTRO: VISITANTE -->
+            <a
+                href="./auth/"
+                data-auth="guest"
+                data-display="inline-flex"
+                class="items-center gap-2 px-2 text-xs text-[var(--text-muted)] md:text-sm">
+
+                <span class="h-2 w-2 rounded-full bg-[var(--primary)]"></span>
+                <span class="hidden md:inline">Junte-se à tripulação</span>
+            </a>
+
+            <!-- LOGIN RÁPIDO: VISITANTE -->
+            <button
+                type="button"
+                data-login-toggle
+                data-auth="guest"
+                data-display="inline-flex"
+                aria-expanded="false"
+                aria-controls="quickLoginPanel"
+                class="items-center gap-2 rounded-xl bg-[#0b2cff] px-3 py-2 text-sm text-white transition hover:bg-blue-700">
+
+                Entrar
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</header>

@@ -1,0 +1,295 @@
+
+<!-- SIDEBAR -->
+<aside
+  id="sidebar" 
+  data-auth="logged"
+  class="
+    hidden
+    z-50 fixed xl:sticky xl:top-0 xl:self-start xl:h-full
+    w-[90%] xl:w-[280px]
+    bg-transparent
+    xl:backdrop-blur-xl
+    -translate-x-full xl:translate-x-0
+    transition-all duration-300
+    collaped
+  "
+>
+
+  <div class="h-full flex flex-col gap-3 p-3">
+ <!-- COLAPSAR -->
+    <div class="mt-auto flex items-center justify-end p-2">
+
+      <button
+        type="button"
+        onclick="toggleSidebar()"
+        class="sidebar-collapse w-10 h-10 flex items-center justify-center rounded-full transition-all"
+      >
+        <i
+          data-lucide="panel-left-open"
+          class="w-4 h-4"
+        ></i>
+      </button>
+
+    </div>
+
+    <!-- PERFIL -->
+    <div class="user-card">
+      <div class="sidebar-card relative overflow-hidden rounded-[28px] backdrop-blur-xl">
+
+        <div
+          class="absolute -top-20 left-1/2 -translate-x-1/2 w-40 h-40 rounded-full blur-3xl"
+          style="background:var(--accent-soft);"
+        ></div>
+
+        <!-- LOGO -->
+        <div
+          onclick="toggleSidebar()"
+          class="relative flex items-center justify-center p-5 cursor-pointer"
+        >
+          
+        </div>
+
+        <!-- PERFIL -->
+        <div class="relative px-5 pb-5">
+          <div class="flex flex-col items-center">
+
+            <!-- AVATAR -->
+            <div
+              class="relative w-10 h-10 rounded-[24px] p-1 border shadow-lg"
+              style="
+                background:var(--surface-2);
+                border-color:var(--border);
+                box-shadow:var(--shadow);
+              "
+            >
+              <img
+                src="assets/capa/avatar.png"
+                class="hidden w-full h-full rounded-[20px] object-cover"
+                alt="Avatar"
+              >
+            </div>
+
+            <!-- NOME -->
+            <h3
+              class="mt-4 text-lg font-bold tracking-wide text-[var(--text)] text-center"
+              data-user-name
+            ></h3>
+
+            <!-- ROLE -->
+            <span
+              data-user-role
+              class="mt-2 px-3 py-1 rounded-full text-[10px] uppercase tracking-widest"
+              style="
+                background:var(--accent-soft);
+                border:1px solid var(--border);
+                color:var(--accent);
+              "
+            ></span>
+
+            <!-- EMAIL -->
+            <span
+              class="mt-2 text-xs text-[var(--muted)] text-center truncate max-w-full"
+              data-user-email
+            ></span>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU PRINCIPAL -->
+    <div class="sidebar-card rounded-[28px] backdrop-blur-xl p-3">
+  <nav class="space-y-1.5">
+ <!-- HOME -->
+    <a href="/index.html"  class="sidebar-item group flex items-center gap-3 p-3 rounded-[18px] transition-all duration-200">
+      <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+         <img
+            class="h-10 transition-all duration-300  xl:block"
+            src="assets/images/omda-icon-dark.png"
+            alt="Logo"
+          >
+      </span>
+      <span class="sidebar-text">Portal Site</span>
+    </a>
+
+    <!-- HOME -->
+    <a href="#" data-page="home" class="sidebar-item group flex items-center gap-3 p-3 rounded-[18px] transition-all duration-200">
+      <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+        <i data-lucide="home" class="w-4 h-4"></i>
+      </span>
+      <span class="sidebar-text">Home</span>
+    </a>
+
+   <!-- UPLOADS -->
+<a href="#" data-page="uploads" class="sidebar-item group flex items-center gap-3 p-3 rounded-[18px] transition-all duration-200">
+  <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+    <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+  </span>
+  <span class="sidebar-text">Uploads</span>
+</a>
+ <!-- TORRENTS -->
+    <a href="#" data-page="torrents" class="sidebar-item group flex items-center gap-3 p-3 rounded-[18px] transition-all duration-200">
+      <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+        <i data-lucide="table" class="w-4 h-4"></i>
+      </span>
+      <span class="sidebar-text">Torrents</span>
+    </a>
+    <!-- TOPS E ESTATÍSTICAS -->
+    <a href="#" data-page="tracker" class="sidebar-item group flex items-center gap-3 p-3 rounded-[18px] transition-all duration-200">
+      <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+        <i data-lucide="chart-no-axes-combined" class="w-4 h-4"></i>
+      </span>
+      <span class="sidebar-text">Tops e estatísticas</span>
+    </a>
+
+    <!-- BANCO -->
+    <a href="#" data-page="bank" class="hidden sidebar-item group flex items-center gap-3 p-3 rounded-[18px] transition-all duration-200">
+      <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+        <i data-lucide="dollar-sign" class="w-4 h-4"></i>
+      </span>
+      <span class="sidebar-text">Banco</span>
+    </a>
+
+    <!-- CONVITES -->
+    <a href="#" data-page="invites" class="sidebar-item group flex items-center gap-3 p-3 rounded-[18px] transition-all duration-200">
+      <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+        <i data-lucide="mail" class="w-4 h-4"></i>
+      </span>
+      <span class="sidebar-text">Convites</span>
+    </a>
+
+    <!-- GRUPOS -->
+    <a href="#" data-page="grupos" class="sidebar-item group flex items-center gap-3 p-3 rounded-[18px] transition-all duration-200">
+      <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+        <i data-lucide="users" class="w-4 h-4"></i>
+      </span>
+      <span class="sidebar-text">Grupos</span>
+    </a>
+
+    <!-- FÓRUM -->
+    <a href="#" data-page="forum" class="sidebar-item group flex items-center gap-3 p-3 rounded-[18px] transition-all duration-200">
+      <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+        <i data-lucide="newspaper" class="w-4 h-4"></i>
+      </span>
+      <span class="sidebar-text">Fórum</span>
+    </a>
+
+    <!-- USUÁRIOS -->
+    <a href="#" data-page="usuarios" class="sidebar-item group flex items-center gap-3 p-3 rounded-[18px] transition-all duration-200">
+      <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+        <i data-lucide="user" class="w-4 h-4"></i>
+      </span>
+      <span class="sidebar-text">Usuários</span>
+    </a>
+
+    <!-- STAFF -->
+    <a href="#" data-page="staff" class="sidebar-item group flex items-center gap-3 p-3 rounded-[18px] transition-all duration-200">
+      <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+        <i data-lucide="star" class="w-4 h-4"></i>
+      </span>
+      <span class="sidebar-text">Staff</span>
+    </a>
+
+    <!-- PROPAGANDAS -->
+    <a href="#" data-page="propagandas" class="sidebar-item group flex items-center gap-3 p-3 rounded-[18px] transition-all duration-200">
+      <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+        <i data-lucide="megaphone" class="w-4 h-4"></i>
+      </span>
+      <span class="sidebar-text">Propagandas</span>
+    </a>
+
+    <!-- AJUDA -->
+    <a href="#" data-page="wiki" class="sidebar-item group flex items-center gap-3 p-3 rounded-[18px] transition-all duration-200">
+      <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+        <i data-lucide="circle-help" class="w-4 h-4"></i>
+      </span>
+      <span class="sidebar-text">Ajuda</span>
+    </a>
+
+  </nav>
+</div>
+
+    <!-- CONFIGURAÇÕES -->
+    <div class="sidebar-card rounded-[28px] backdrop-blur-xl p-3 hidden">
+
+      <!-- APARÊNCIA -->
+      <button
+        type="button"
+        data-acao="alternar-tema"
+        class="sidebar-item group w-full flex items-center gap-3 p-3 rounded-[18px] transition-all"
+      >
+        <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+          <i data-lucide="sun-moon" class="w-4 h-4"></i>
+        </span>
+
+        <span class="sidebar-text">Alternar aparência</span>
+      </button>
+
+      <!-- RESTAURAR APARÊNCIA -->
+      <button
+        type="button"
+        data-acao="restaurar-tema"
+        class="sidebar-item group w-full flex items-center gap-3 p-3 rounded-[18px] transition-all"
+      >
+        <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </span>
+
+        <span class="sidebar-text">Restaurar aparência</span>
+      </button>
+
+      <!-- DROPDOWN -->
+      <div class="sidebar-dropdown mt-1">
+
+        <button
+          type="button"
+          class="dropdown-toggle sidebar-item group w-full flex items-center justify-between p-3 rounded-[18px] transition-all"
+        >
+          <div class="flex items-center gap-3">
+            <span class="sidebar-icon flex items-center justify-center w-9 h-9 shrink-0 rounded-xl transition-all">
+              <i data-lucide="settings" class="w-4 h-4"></i>
+            </span>
+
+            <span class="sidebar-text">Configurações</span>
+          </div>
+
+          <i
+            data-lucide="chevron-down"
+            class="dropdown-arrow sidebar-text w-4 h-4 transition-transform duration-300"
+          ></i>
+        </button>
+
+        <!-- SUBMENU -->
+        <div class="dropdown-menu hidden ml-5 mt-1 pl-5 border-l space-y-1">
+
+          <a
+            href="#"
+            data-page="siteconfig"
+            class="dropdown-item group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all"
+          >
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span>Configurações do site</span>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- COLAPSAR -->
+    <div class="mt-auto flex items-center justify-end p-2">
+
+      <button
+        type="button"
+        onclick="toggleSidebar()"
+        class="sidebar-collapse w-10 h-10 flex items-center justify-center rounded-full transition-all"
+      >
+        <i
+          data-lucide="panel-left-open"
+          class="w-4 h-4"
+        ></i>
+      </button>
+
+    </div>
+
+  </div>
+</aside>

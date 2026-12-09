@@ -1,0 +1,14 @@
+<!-- VISÍVEL PARA VISITANTES -->
+<div data-auth="guest">
+    <a href="/login.html">Entrar</a>
+    <a href="/register.html">Cadastrar</a>
+</div>
+
+<!-- VISÍVEL PARA USUÁRIOS LOGADOS -->
+<div data-auth="logged" class="hidden">
+    <span>Minha conta</span>
+    <a href="/perfil.html">Perfil</a>
+    <button data-action="logout" type="button">
+        Sair
+    </button>
+</div>

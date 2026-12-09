@@ -1,0 +1,221 @@
+<!-- CRC - CENTRAL DE ATENDIMENTO -->
+
+<section class="space-y-8">
+
+  <!-- HERO -->
+  <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#18191f] p-6 sm:p-10">
+    <div class="relative z-10 max-w-2xl">
+      <span class="text-xs font-bold uppercase tracking-[.25em] text-[#8994ed]">
+        OMDA / Suporte
+      </span>
+
+      <h1 class="mt-3 text-3xl font-black text-white sm:text-5xl">
+        Central de atendimento
+      </h1>
+
+      <p class="mt-4 max-w-xl text-sm leading-7 text-zinc-400 sm:text-base">
+        Precisa de ajuda? Abra um chamado e acompanhe o atendimento da equipe OMDA.
+      </p>
+
+      <a href="#novo-chamado"
+        class="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#5864be] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#6975d4]">
+        <i data-lucide="plus" class="h-4 w-4"></i>
+        Abrir chamado
+      </a>
+    </div>
+
+    <i data-lucide="headset"
+      class="absolute -bottom-8 -right-4 h-40 w-40 text-white/[0.04] sm:h-56 sm:w-56"></i>
+  </div>
+
+  <!-- INDICADORES -->
+  <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div class="rounded-2xl border border-white/10 bg-[#18191f] p-5">
+      <i data-lucide="ticket" class="h-5 w-5 text-[#8994ed]"></i>
+      <p class="mt-4 text-2xl font-black text-white">00</p>
+      <p class="mt-1 text-xs text-zinc-500">Meus chamados</p>
+    </div>
+
+    <div class="rounded-2xl border border-white/10 bg-[#18191f] p-5">
+      <i data-lucide="clock" class="h-5 w-5 text-amber-400"></i>
+      <p class="mt-4 text-2xl font-black text-white">00</p>
+      <p class="mt-1 text-xs text-zinc-500">Em andamento</p>
+    </div>
+
+    <div class="rounded-2xl border border-white/10 bg-[#18191f] p-5">
+      <i data-lucide="check-circle" class="h-5 w-5 text-emerald-400"></i>
+      <p class="mt-4 text-2xl font-black text-white">00</p>
+      <p class="mt-1 text-xs text-zinc-500">Resolvidos</p>
+    </div>
+
+    <div class="rounded-2xl border border-white/10 bg-[#18191f] p-5">
+      <i data-lucide="message-circle" class="h-5 w-5 text-sky-400"></i>
+      <p class="mt-4 text-2xl font-black text-white">24h</p>
+      <p class="mt-1 text-xs text-zinc-500">Acompanhe online</p>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO -->
+  <div class="grid gap-6 lg:grid-cols-3">
+
+    <!-- FORMULÁRIO -->
+    <div id="novo-chamado"
+      class="rounded-3xl border border-white/10 bg-[#18191f] p-5 sm:p-7 lg:col-span-2">
+
+      <div class="mb-7">
+        <h2 class="text-xl font-bold text-white">Novo chamado</h2>
+        <p class="mt-1 text-sm text-zinc-500">
+          Descreva sua solicitação para nossa equipe.
+        </p>
+      </div>
+
+      <form id="crcForm" class="space-y-5">
+
+        <div>
+          <label for="crcCategory" class="mb-2 block text-sm font-medium text-zinc-300">
+            Categoria
+          </label>
+          <select id="crcCategory" required
+            class="w-full rounded-xl border border-white/10 bg-[#202124] px-4 py-3 text-sm text-white outline-none focus:border-[#8994ed]">
+            <option value="">Selecione uma categoria</option>
+            <option>Conta e acesso</option>
+            <option>Torrents e downloads</option>
+            <option>Upload e compartilhamento</option>
+            <option>Fansubs e mangás</option>
+            <option>Denúncia</option>
+            <option>Sugestão</option>
+            <option>Outro assunto</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="crcTitle" class="mb-2 block text-sm font-medium text-zinc-300">
+            Assunto
+          </label>
+          <input id="crcTitle" type="text" required maxlength="100"
+            placeholder="Resuma o motivo do chamado"
+            class="w-full rounded-xl border border-white/10 bg-[#202124] px-4 py-3 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-[#8994ed]">
+        </div>
+
+        <div>
+          <label for="crcDescription" class="mb-2 block text-sm font-medium text-zinc-300">
+            Descrição
+          </label>
+          <textarea id="crcDescription" required rows="6" maxlength="3000"
+            placeholder="Explique detalhadamente como podemos ajudar..."
+            class="w-full resize-y rounded-xl border border-white/10 bg-[#202124] px-4 py-3 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-[#8994ed]"></textarea>
+        </div>
+
+        <div class="flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-xs text-zinc-500">
+            Evite enviar senhas ou informações pessoais.
+          </p>
+
+          <button type="submit"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#5864be] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#6975d4]">
+            <i data-lucide="send" class="h-4 w-4"></i>
+            Enviar chamado
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- AJUDA -->
+    <aside class="space-y-4">
+
+      <div class="rounded-3xl border border-white/10 bg-[#18191f] p-6">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#5864be]/15 text-[#8994ed]">
+          <i data-lucide="book-open" class="h-5 w-5"></i>
+        </div>
+
+        <h3 class="mt-5 font-bold text-white">Central de ajuda</h3>
+        <p class="mt-2 text-sm leading-6 text-zinc-500">
+          Consulte informações e orientações sobre o funcionamento do portal.
+        </p>
+
+        <a href="javascript:void(0)"
+          class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#8994ed] hover:text-white">
+          Acessar documentação
+          <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+        </a>
+      </div>
+
+      <div class="rounded-3xl border border-white/10 bg-[#18191f] p-6">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
+          <i data-lucide="messages-square" class="h-5 w-5"></i>
+        </div>
+
+        <h3 class="mt-5 font-bold text-white">Comunidade</h3>
+        <p class="mt-2 text-sm leading-6 text-zinc-500">
+          Converse com outros membros e compartilhe dúvidas e experiências.
+        </p>
+
+        <button type="button" onclick="loadPage('forum')"
+          class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#8994ed] hover:text-white">
+          Acessar fórum
+          <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <div class="rounded-3xl border border-[#5864be]/20 bg-[#5864be]/10 p-6">
+        <i data-lucide="info" class="h-5 w-5 text-[#aeb7ff]"></i>
+        <h3 class="mt-3 font-bold text-white">Precisa de atenção?</h3>
+        <p class="mt-2 text-sm leading-6 text-zinc-400">
+          Envie um chamado com o máximo de detalhes possível para facilitar o atendimento.
+        </p>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- HISTÓRICO -->
+  <div class="rounded-3xl border border-white/10 bg-[#18191f] p-5 sm:p-7">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h2 class="text-xl font-bold text-white">Meus chamados</h2>
+        <p class="mt-1 text-sm text-zinc-500">
+          Histórico das suas solicitações.
+        </p>
+      </div>
+
+      <span class="w-fit rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-400">
+        Histórico
+      </span>
+    </div>
+
+    <div class="flex flex-col items-center justify-center py-14 text-center">
+      <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/5 text-zinc-500">
+        <i data-lucide="inbox" class="h-7 w-7"></i>
+      </div>
+      <p class="mt-4 font-semibold text-zinc-300">Nenhum chamado encontrado</p>
+      <p class="mt-1 text-sm text-zinc-500">
+        Seus chamados aparecerão aqui.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<script>
+(() => {
+  const form = document.getElementById("crcForm");
+  if (!form || form.dataset.initialized) return;
+
+  form.dataset.initialized = "true";
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const category = document.getElementById("crcCategory").value;
+    const title = document.getElementById("crcTitle").value.trim();
+    const description = document.getElementById("crcDescription").value.trim();
+
+    if (!category || !title || !description) return;
+
+    alert("Formulário pronto. A integração com o atendimento ainda precisa ser implementada.");
+  });
+
+  if (window.lucide) lucide.createIcons();
+})();
+</script>

@@ -1,0 +1,553 @@
+
+/* =========================================
+   SISTEMA GLOBAL DE TEMAS
+   Escuro: preto, cinza, grafite
+   Claro: branco, cinza, slate
+========================================= */
+
+:root {
+    color-scheme: dark;
+
+    --bg: #202124;
+    --surface: #292b2f;
+    --surface-2: #32353a;
+    --surface-3: #3b3f45;
+    --border: #41454c;
+
+    --text: #f1f2f4;
+    --muted: #a5a9b1;
+    --soft: #777d87;
+
+    --accent: #819cff;
+    --accent-strong: #6687f5;
+    --accent-soft: rgba(129,156,255,.15);
+
+    --success: #36b889;
+    --warning: #e7ad55;
+    --danger: #e16d79;
+
+    
+}
+
+/* =========================================
+   TEMA ESCURO - CINZA
+========================================= */
+
+html[data-tema="escuro"][data-cor="cinza"],
+body[data-tema="escuro"][data-cor="cinza"] {
+    color-scheme: dark;
+
+    --bg: #202124;
+    --surface: #292b2f;
+    --surface-2: #32353a;
+    --surface-3: #3b3f45;
+
+    /* Borda mais discreta */
+    --border: #383c43;
+
+    --text: #f1f2f4;
+    --muted: #a5a9b1;
+    --soft: #777d87;
+
+    --accent: #819cff;
+    --accent-strong: #6687f5;
+    --accent-soft: rgba(129,156,255,.15);
+
+    --success: #36b889;
+    --warning: #e7ad55;
+    --danger: #e16d79;
+
+    
+}
+
+/* =========================================
+   TEMA ESCURO - PRETO
+========================================= */
+
+html[data-tema="escuro"][data-cor="preto"],
+body[data-tema="escuro"][data-cor="preto"] {
+    color-scheme: dark;
+
+    --bg: #090a0c;
+    --surface: #111317;
+    --surface-2: #191c21;
+    --surface-3: #22262c;
+    --border: #292e35;
+
+    --text: #f3f4f6;
+    --muted: #a0a6b0;
+    --soft: #737b87;
+
+    --accent: #7898ff;
+    --accent-strong: #5b7ff5;
+    --accent-soft: rgba(120,152,255,.15);
+
+    --success: #36b889;
+    --warning: #e7ad55;
+    --danger: #e16d79;
+
+    --shadow: 0 18px 50px rgba(0,0,0,.28);
+}
+
+/* =========================================
+   TEMA ESCURO - GRAFITE
+========================================= */
+
+html[data-tema="escuro"][data-cor="grafite"],
+body[data-tema="escuro"][data-cor="grafite"] {
+    color-scheme: dark;
+
+    --bg: #30343a;
+    --surface: #3a3f46;
+    --surface-2: #454b53;
+    --surface-3: #515862;
+    --border: #505761;
+
+    --text: #f7f8fa;
+    --muted: #c0c5cd;
+    --soft: #969eaa;
+
+    --accent: #9bb0ff;
+    --accent-strong: #829bfa;
+    --accent-soft: rgba(155,176,255,.17);
+
+    --success: #36b889;
+    --warning: #e7ad55;
+    --danger: #e16d79;
+
+    --shadow: 0 18px 50px rgba(0,0,0,.12);
+}
+
+/* =========================================
+   TEMA CLARO - BRANCO
+========================================= */
+
+html[data-tema="claro"][data-cor="branco"],
+body[data-tema="claro"][data-cor="branco"] {
+    color-scheme: light;
+
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f7f8fa;
+    --surface-3: #eef0f3;
+    --border: #e1e4e9;
+
+    --text: #17191d;
+    --muted: #686f7a;
+    --soft: #9299a4;
+
+    --accent: #315fe8;
+    --accent-strong: #244ed0;
+    --accent-soft: rgba(49,95,232,.10);
+
+    --success: #168b62;
+    --warning: #b7791f;
+    --danger: #d04454;
+
+    --shadow: 0 18px 50px rgba(25,35,55,.07);
+}
+
+/* =========================================
+   TEMA CLARO - CINZA
+========================================= */
+
+html[data-tema="claro"][data-cor="cinza"],
+body[data-tema="claro"][data-cor="cinza"] {
+    color-scheme: light;
+
+    --bg: #e9ebef;
+    --surface: #f3f4f6;
+    --surface-2: #e8eaee;
+    --surface-3: #dfe2e7;
+    --border: #d3d7de;
+
+    --text: #202329;
+    --muted: #626975;
+    --soft: #858c97;
+
+    --accent: #315fe8;
+    --accent-strong: #244ed0;
+    --accent-soft: rgba(49,95,232,.10);
+
+    --success: #168b62;
+    --warning: #b7791f;
+    --danger: #d04454;
+
+    --shadow: 0 18px 50px rgba(25,35,55,.07);
+}
+
+/* =========================================
+   TEMA CLARO - SLATE
+========================================= */
+
+html[data-tema="claro"][data-cor="slate"],
+body[data-tema="claro"][data-cor="slate"] {
+    color-scheme: light;
+
+    --bg: #d8dce2;
+    --surface: #e8ebef;
+    --surface-2: #dce0e6;
+    --surface-3: #cfd4dc;
+    --border: #c3c9d2;
+
+    --text: #20242a;
+    --muted: #59616d;
+    --soft: #7b8491;
+
+    --accent: #315fe8;
+    --accent-strong: #244ed0;
+    --accent-soft: rgba(49,95,232,.10);
+
+    --success: #168b62;
+    --warning: #b7791f;
+    --danger: #d04454;
+
+    --shadow: 0 18px 50px rgba(25,35,55,.07);
+}
+
+/* =========================================
+   APLICAÇÃO GLOBAL
+========================================= */
+
+html,
+body {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+body {
+    min-height: 100vh;
+}
+
+/* =========================================
+   SUPERFÍCIES
+========================================= */
+
+.app-shell {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.topbar,
+.panel {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.panel {
+    box-shadow: var(--shadow);
+}
+
+.subpanel {
+    background-color: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.soft {
+    background-color: var(--surface-3);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn:hover {
+    background: var(--surface-3);
+}
+
+.btn-primary {
+    background: var(--accent-strong);
+    color: #fff;
+    border-color: var(--accent-strong);
+}
+
+.btn-primary:hover {
+    filter: brightness(1.08);
+}
+
+.btn-quiet {
+    background: transparent;
+    color: var(--muted);
+    border-color: transparent;
+}
+
+.btn-quiet:hover {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+/* =========================================
+   CAMPOS
+========================================= */
+
+.field {
+    width: 100%;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.field::placeholder {
+    color: var(--soft);
+}
+
+.field:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* =========================================
+   NAVEGAÇÃO
+========================================= */
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    color: var(--muted);
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: var(--text);
+    background: var(--surface-2);
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    border-radius: 50%;
+    background: var(--success);
+}
+
+/* =========================================
+   SELETOR DE TEMA
+========================================= */
+
+.theme-choice {
+    min-width: 130px;
+    padding: 12px;
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.theme-choice:hover {
+    border-color: var(--accent);
+}
+
+.theme-choice.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.theme-preview {
+    display: flex;
+    gap: 5px;
+    height: 43px;
+    padding: 7px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.theme-preview span {
+    flex: 1;
+    border-radius: 4px;
+}
+
+.swatch {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 50%;
+    border: 3px solid var(--border);
+    cursor: pointer;
+}
+
+.swatch.selected {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent-soft);
+    outline-offset: 2px;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =========================================
+   TABELAS E PROGRESSO
+========================================= */
+
+.table-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 12px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+}
+
+.progress {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--surface-3);
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent-strong);
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+#sidebar {
+    color: var(--text);
+}
+
+/* Cards principais */
+#sidebar .sidebar-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    box-shadow: var(--shadow);
+}
+
+/* Itens do menu */
+#sidebar .sidebar-item {
+    color: var(--muted);
+    background: transparent;
+    border-color: transparent;
+}
+
+#sidebar .sidebar-item:hover,
+#sidebar .sidebar-item.active {
+    color: var(--text);
+    background: var(--surface-2);
+}
+
+/* Ícones */
+#sidebar .sidebar-icon {
+    color: var(--muted);
+    background: var(--surface-2);
+}
+
+#sidebar .sidebar-item:hover .sidebar-icon,
+#sidebar .sidebar-item.active .sidebar-icon {
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+/* Portal */
+#sidebar .sidebar-portal {
+    border: 1px solid var(--border);
+}
+
+/* Dropdown */
+#sidebar .dropdown-menu {
+    border-color: var(--border);
+}
+
+#sidebar .dropdown-item {
+    color: var(--muted);
+}
+
+#sidebar .dropdown-item:hover,
+#sidebar .dropdown-item.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+/* Botão de recolher */
+#sidebar .sidebar-collapse {
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+#sidebar .sidebar-collapse:hover {
+    color: var(--accent);
+    background: var(--surface-2);
+    border-color: var(--border);
+}
+
+/* Botões de aparência */
+#sidebar [data-acao] {
+    color: var(--muted);
+}
+
+#sidebar [data-acao]:hover {
+    color: var(--accent);
+    background: var(--surface-2);
+}
+
+/* Textos do perfil */
+#sidebar [data-user-name] {
+    color: var(--text);
+}
+
+#sidebar [data-user-email] {
+    color: var(--muted);
+}
+
+/* Borda vertical do submenu */
+#sidebar .dropdown-menu {
+    border-left-color: var(--border);
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 760px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .cards {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .table-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+}

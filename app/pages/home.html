@@ -1,0 +1,794 @@
+
+
+
+<style>
+    /* HOME OMDA — CONTAINER RESPONSIVO */
+
+    /* O content continua ocupando toda a largura */
+    #content:has(#omdaDesktopHero) {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+    }
+
+    /* Heros sempre em largura total */
+    #content:has(#omdaDesktopHero) > .omda-mobile-hero,
+    #content:has(#omdaDesktopHero) > #omdaDesktopHero {
+        width: 100%;
+        max-width: none;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    /* Todo conteúdo abaixo dos heros */
+    #content:has(#omdaDesktopHero) > *:not(.omda-mobile-hero):not(#omdaDesktopHero) {
+        width: 100%;
+        max-width: 1600px;
+        margin-left: auto;
+        margin-right: auto;
+        box-sizing: border-box;
+    }
+
+    /* Espaçamento lateral em telas menores */
+    @media (max-width: 767px) {
+        #content:has(#omdaDesktopHero) > *:not(.omda-mobile-hero):not(#omdaDesktopHero) {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+    }
+</style>
+
+<!-- HERO MOBILE OMDA -->
+<section class="omda-mobile-hero relative w-full overflow-hidden bg-[#0b0919] text-white lg:hidden">
+
+    <div class="heroSwiper swiper relative w-full h-[540px]">
+
+        <div class="swiper-wrapper">
+
+            <!-- SLIDE 01 -->
+            <div class="swiper-slide relative overflow-hidden">
+
+                <!-- FUNDO -->
+                <img
+                    src="/assets/images/default.webp"
+                    alt=""
+                    class="absolute inset-0 h-full w-full object-cover"
+                >
+
+                <!-- OVERLAY -->
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0b0919] via-[#0b0919]/65 to-[#0b0919]/20"></div>
+
+                <div class="absolute inset-0 bg-gradient-to-r from-purple-950/40 to-transparent"></div>
+
+                <!-- PERSONAGEM -->
+                <img
+                    src="/assets/images/p-new.png"
+                    alt="Personagem OMDA"
+                    class="absolute bottom-0 right-[-8%] z-10 h-[72%] max-w-[90%] object-contain object-bottom"
+                >
+
+                <!-- CONTEÚDO -->
+                <div class="relative z-20 flex h-full flex-col justify-end px-5 pb-24">
+
+                    <span class="mb-3 text-[10px] font-extrabold uppercase tracking-[3px] text-purple-300">
+                        Seu universo de animes
+                    </span>
+
+                    <h2 class="max-w-[300px] text-4xl font-black uppercase leading-[0.95] tracking-tight">
+                        Explore o
+                        <span class="block bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+                            universo OMDA
+                        </span>
+                    </h2>
+
+                    <p class="mt-4 max-w-[280px] text-sm leading-relaxed text-white/70">
+                        Descubra novos universos e acompanhe seus animes favoritos.
+                    </p>
+
+                    <a
+                        href="#content"
+                        class="mt-5 inline-flex w-fit items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-5 py-3 text-xs font-extrabold text-white shadow-lg shadow-purple-950/40">
+                        Explorar agora
+                        <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- SLIDE 02 -->
+            <div class="swiper-slide relative overflow-hidden">
+
+                <!-- FUNDO -->
+                <img
+                    src="/assets/images/boruto.webp"
+                    alt=""
+                    class="absolute inset-0 h-full w-full object-cover"
+                >
+
+                <!-- OVERLAY -->
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0b0919] via-[#0b0919]/65 to-[#0b0919]/20"></div>
+
+                <div class="absolute inset-0 bg-gradient-to-r from-purple-950/40 to-transparent"></div>
+
+                <!-- PERSONAGEM -->
+                <img
+                    src="/assets/images/p-boruto.png"
+                    alt="Personagem de Boruto"
+                    class="absolute bottom-0 right-[-8%] z-10 h-[72%] max-w-[90%] object-contain object-bottom"
+                >
+
+                <!-- CONTEÚDO -->
+                <div class="relative z-20 flex h-full flex-col justify-end px-5 pb-24">
+
+                    <span class="mb-3 text-[10px] font-extrabold uppercase tracking-[3px] text-pink-300">
+                        Uma nova geração
+                    </span>
+
+                    <h2 class="max-w-[300px] text-4xl font-black uppercase leading-[0.95] tracking-tight">
+                        Boruto
+                        <span class="block bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+                            Next Generations
+                        </span>
+                    </h2>
+
+                    <p class="mt-4 max-w-[280px] text-sm leading-relaxed text-white/70">
+                        Uma nova era começa. Acompanhe aventuras e novidades.
+                    </p>
+
+                    <a
+                        href="#content"
+                        class="mt-5 inline-flex w-fit items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-5 py-3 text-xs font-extrabold text-white shadow-lg shadow-purple-950/40">
+                        Ver novidades
+                        <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RODAPÉ / INDICADORES -->
+        <div class="absolute bottom-5 left-5 right-5 z-30 flex items-center justify-between gap-4">
+
+            <span class="text-[9px] font-extrabold tracking-[2px] text-white/50">
+                OMDA FANSUB
+            </span>
+
+            <div class="flex items-center gap-3">
+
+                <div class="mobile-counter text-xs font-extrabold tracking-widest text-white">
+                    01 / 03
+                </div>
+
+                <div class="h-[3px] w-20 overflow-hidden rounded-full bg-white/20">
+                    <span class="mobile-progress block h-full w-0 rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-blue-400"></span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="omdaDesktopHero">
+
+    <style>
+        #omdaDesktopHero {
+            display: none;
+            position: relative;
+            width: 100%;
+            height: 680px;
+            min-height: 680px;
+            overflow: hidden;
+            color: #fff;
+            background: #0b0919;
+            isolation: isolate;
+            --purple: #7959ed;
+            --pink: #e75acb;
+            --blue: #43baff;
+            
+        }
+
+        @media (min-width: 1024px) {
+            #omdaDesktopHero {
+                display: block;
+                margin: 0;
+            }
+        }
+
+        #omdaDesktopHero .desktopHeroSwiper,
+        #omdaDesktopHero .swiper-wrapper,
+        #omdaDesktopHero .swiper-slide {
+            width: 100%;
+            height: 100%;
+        }
+
+        #omdaDesktopHero .swiper-slide {
+            position: relative;
+            overflow: hidden;
+            background: #0b0919;
+        }
+
+        #omdaDesktopHero .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        #omdaDesktopHero .hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(11,9,25,.98) 0%,
+                    rgba(11,9,25,.90) 35%,
+                    rgba(11,9,25,.50) 70%,
+                    rgba(11,9,25,.30) 100%
+                ),
+                linear-gradient(
+                    0deg,
+                    rgba(11,9,25,.75),
+                    transparent 55%
+                );
+        }
+
+        #omdaDesktopHero .hero-light {
+            position: absolute;
+            z-index: 2;
+            top: 0;
+            right: 10%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            pointer-events: none;
+            background: radial-gradient(
+                circle,
+                rgba(121,89,237,.25),
+                rgba(231,90,203,.10) 45%,
+                transparent 70%
+            );
+            filter: blur(20px);
+        }
+
+        #omdaDesktopHero .hero-character {
+            position: absolute;
+            z-index: 3;
+            right: 5%;
+            bottom: 0;
+            height: 94%;
+            max-width: 53%;
+            object-fit: contain;
+            object-position: bottom;
+            pointer-events: none;
+            filter: drop-shadow(0 10px 35px rgba(0,0,0,.55));
+        }
+
+        #omdaDesktopHero .hero-content {
+            position: relative;
+            z-index: 4;
+            display: flex;
+            width: 100%;
+            max-width: 1500px;
+            height: 100%;
+            margin: auto;
+            padding: 70px 8% 100px;
+            align-items: center;
+        }
+
+        #omdaDesktopHero .hero-copy {
+            width: 55%;
+            max-width: 620px;
+            position: relative;
+            z-index: 5;
+        }
+
+        #omdaDesktopHero .hero-tag {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            color: #c7baff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        #omdaDesktopHero .hero-tag::before {
+            content: "";
+            width: 30px;
+            height: 2px;
+            background: var(--pink);
+            box-shadow: 0 0 12px var(--pink);
+        }
+
+        #omdaDesktopHero .hero-title {
+            margin: 0;
+            color: #fff;
+            font-size: clamp(44px, 5vw, 76px);
+            font-weight: 900;
+            line-height: .98;
+            letter-spacing: -3px;
+            text-transform: uppercase;
+        }
+
+        #omdaDesktopHero .hero-title span {
+            display: block;
+            color: transparent;
+            background: linear-gradient(
+                90deg,
+                #a99aff,
+                #ed79d5,
+                #69c9ff
+            );
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        #omdaDesktopHero .hero-description {
+            max-width: 470px;
+            margin-top: 25px;
+            color: rgba(255,255,255,.72);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        #omdaDesktopHero .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        #omdaDesktopHero .hero-button {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 23px;
+            border-radius: 10px;
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: .25s ease;
+        }
+
+        #omdaDesktopHero .hero-button-primary {
+            background: linear-gradient(110deg, #7057e8, #a44edb);
+            box-shadow: 0 8px 28px rgba(121,89,237,.3);
+        }
+
+        #omdaDesktopHero .hero-button-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(121,89,237,.5);
+        }
+
+        #omdaDesktopHero .hero-button-secondary {
+            border: 1px solid rgba(255,255,255,.2);
+            background: rgba(255,255,255,.06);
+        }
+
+        #omdaDesktopHero .hero-button-secondary:hover {
+            border-color: var(--blue);
+            background: rgba(67,186,255,.12);
+        }
+
+        #omdaDesktopHero .hero-footer {
+            position: absolute;
+            z-index: 10;
+            right: 8%;
+            bottom: 30px;
+            left: 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        #omdaDesktopHero .hero-brand {
+            color: rgba(255,255,255,.55);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        #omdaDesktopHero .hero-controls {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        #omdaDesktopHero .desktop-counter {
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        #omdaDesktopHero .hero-counter-total {
+            color: rgba(255,255,255,.4);
+        }
+
+        #omdaDesktopHero .hero-progress-track {
+            width: 200px;
+            height: 3px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: rgba(255,255,255,.2);
+        }
+
+        #omdaDesktopHero .desktop-progress {
+            display: block;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                var(--purple),
+                var(--pink),
+                var(--blue)
+            );
+        }
+
+        @media (max-width: 1200px) {
+            #omdaDesktopHero .hero-character {
+                right: 0;
+                max-width: 50%;
+            }
+
+            #omdaDesktopHero .hero-content {
+                padding-left: 5%;
+            }
+        }
+        main#main-content {
+    padding: 0;
+}
+    </style>
+
+    <div class="desktopHeroSwiper swiper">
+
+        <div class="swiper-wrapper">
+
+            <!-- SLIDE 1 -->
+            <div class="swiper-slide">
+
+                <div
+                    class="hero-bg"
+                    style="background-image: url('/assets/images/default.webp');">
+                </div>
+
+                <div class="hero-overlay"></div>
+                <div class="hero-light"></div>
+
+                <div class="hero-content">
+
+                    <div class="hero-copy">
+
+                        <div class="hero-tag">
+                            Seu universo de animes
+                        </div>
+
+                        <h1 class="hero-title">
+                            Explore o
+                            <span>universo OMDA</span>
+                        </h1>
+
+                        <p class="hero-description">
+                            Descubra novos universos, acompanhe seus animes
+                            favoritos e fique por dentro de tudo que acontece
+                            no mundo dos fãs.
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="#content" class="hero-button hero-button-primary">
+                                Explorar agora
+                                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                            </a>
+
+                            <a href="#content" class="hero-button hero-button-secondary">
+                                Conhecer o OMDA
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <img
+                    class="hero-character"
+                    src="/assets/images/p-new.png"
+                    alt="Personagem OMDA"
+                >
+
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="swiper-slide">
+
+                <div
+                    class="hero-bg"
+                    style="background-image: url('/assets/images/boruto.png');">
+                </div>
+
+                <div class="hero-overlay"></div>
+                <div class="hero-light"></div>
+
+                <div class="hero-content">
+
+                    <div class="hero-copy">
+
+                        <div class="hero-tag">
+                            Uma nova geração
+                        </div>
+
+                        <h2 class="hero-title">
+                            Boruto
+                            <span>Next Generations</span>
+                        </h2>
+
+                        <p class="hero-description">
+                            Uma nova era começa. Acompanhe aventuras,
+                            histórias e novidades de uma geração pronta
+                            para superar todos os limites.
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="#content" class="hero-button hero-button-primary">
+                                Ver novidades
+                                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                            </a>
+
+                            <a href="#content" class="hero-button hero-button-secondary">
+                                Explorar animes
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <img
+                    class="hero-character"
+                    src="/assets/images/p-boruto.png"
+                    alt="Personagem de Boruto"
+                >
+
+            </div>
+
+        </div>
+
+        <!-- INDICADORES -->
+        <div class="hero-footer">
+
+            <div class="hero-brand">
+                OMDA FANSUB TRACKER
+            </div>
+
+            <div class="hero-controls">
+
+                <div class="desktop-counter">
+                    01 <span class="hero-counter-total">/ 03</span>
+                </div>
+
+                <div class="hero-progress-track">
+                    <span class="desktop-progress"></span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- TOPO PADRÃO OMDA -->
+<header
+    data-page-header
+    data-page-title="Página inicial"
+    data-page-subtitle="Acompanhe as novidades e explore o universo OMDA."
+    class="relative w-full overflow-hidden px-5 py-8 md:px-8 md:py-10">
+
+    <!-- BRILHO DECORATIVO -->
+    <div class="pointer-events-none absolute -top-24 left-10 h-48 w-48 rounded-full bg-[#7959ed]/10 blur-[90px]"></div>
+
+    <div class="relative z-10">
+
+        <!-- BREADCRUMB -->
+        <nav
+            data-page-breadcrumb
+            aria-label="Navegação"
+            class="mb-5 flex items-center gap-2 text-xs font-medium">
+
+            <span class="text-[#a78bfa]">
+                <i data-lucide="house" class="h-3.5 w-3.5"></i>
+            </span>
+
+            <span class="text-gray-600">/</span>
+
+            <span class="text-[#a78bfa]">
+                Início
+            </span>
+
+        </nav>
+
+        <!-- TÍTULO -->
+        <h1
+            data-page-heading
+            class="text-3xl font-black tracking-tight text-white md:text-4xl">
+
+            OMDA <span class="text-[#9b7aff]">TRACKER</span>
+
+        </h1>
+
+        <!-- SUBTÍTULO -->
+        <p
+            data-page-description
+            class="mt-3 max-w-2xl text-sm leading-relaxed text-gray-400 md:text-base">
+
+            Acompanhe as novidades e explore o universo OMDA.
+
+        </p>
+
+        <!-- INDICADOR -->
+        <div class="mt-6 flex items-center gap-2">
+            <span class="h-1 w-8 rounded-full bg-[#7959ed]"></span>
+            <span class="h-1 w-2 rounded-full bg-[#7959ed]/30"></span>
+            <span class="h-1 w-2 rounded-full bg-[#7959ed]/15"></span>
+        </div>
+
+    </div>
+</header>
+
+
+
+<div class="px-5 py-8 md:px-8 md:py-10">
+
+      <div class="relative w-full  mb-6">
+
+    <i data-lucide="search"
+       class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-500">
+    </i>
+
+    <input
+        id="searchTorrents"
+        type="search"
+        placeholder="Buscar por nome, categoria, grupo ou uploader..."
+        autocomplete="off"
+        class="w-full h-14 pl-12 pr-12 rounded-2xl
+        bg-[#171717] border border-white/10
+        text-sm text-white placeholder:text-zinc-600
+        outline-none transition-all duration-200
+        hover:border-white/20
+        focus:border-blue-500/60
+        focus:ring-4 focus:ring-blue-500/10"
+    >
+
+    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-600">
+        <i data-lucide="command" class="w-4 h-4"></i>
+    </span>
+
+</div>
+
+<!-- =====================================
+     ÚLTIMOS TORRENTS
+===================================== -->
+
+<section class="mt-10 mb-8">
+
+    <div class="flex items-center justify-between mb-4">
+
+        <div>
+            <h2 class="text-lg font-bold text-white">Últimos Torrents</h2>
+            <p class="text-xs text-zinc-500 mt-1">Últimos torrents aprovados na OMDA</p>
+        </div>
+
+        <div class="flex items-center gap-4">
+
+            <span class="text-sm text-zinc-400">
+                <span id="torrentCount" class="font-bold text-white">0</span>
+                torrents
+            </span>
+
+            <button id="refreshTorrents"
+                type="button"
+                class="w-9 h-9 rounded-lg bg-[#252525] text-zinc-300 hover:bg-[#333] transition">
+                <i data-lucide="refresh-cw" class="w-4 h-4 mx-auto"></i>
+            </button>
+
+        </div>
+    </div>
+
+    <div class="bg-[#171717] rounded-2xl border border-white/10 overflow-hidden">
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[950px]">
+
+                <thead>
+                    <tr class="bg-[#252525] border-b border-white/10">
+                        <th class="px-5 py-4 text-left text-sm font-semibold text-zinc-400">Nome</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tipo</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">↓</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-green-400">S</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-orange-400">L</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">C</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tamanho</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Grupo</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Uploader</th>
+                    </tr>
+                </thead>
+
+                <tbody id="latestTorrents">
+                    <tr>
+                        <td colspan="9" class="text-center py-8 text-zinc-500">
+                            Carregando torrents...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</section>
+<!-- =====================================
+     GOOD TORRENTS
+===================================== -->
+
+<section class="mt-8">
+
+    <div class="flex items-center justify-between mb-4">
+        <div>
+            <h2 class="text-lg font-bold text-white">Good Torrents</h2>
+            <p class="text-xs text-zinc-500 mt-1">Torrents GOLD disponíveis</p>
+        </div>
+
+        <span id="goodTorrentCount"
+              class="text-sm font-semibold text-yellow-400">0</span>
+    </div>
+
+    <div class="bg-[#171717] rounded-2xl border border-white/10 overflow-hidden">
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[950px]">
+
+                <thead>
+                    <tr class="bg-[#252525] border-b border-white/10">
+                        <th class="px-5 py-4 text-left text-sm font-semibold text-zinc-400">Nome</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tipo</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">↓</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-green-400">S</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-orange-400">L</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">C</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tamanho</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Grupo</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Uploader</th>
+                    </tr>
+                </thead>
+
+                <tbody id="goodTorrents">
+                    <tr>
+                        <td colspan="9" class="text-center py-8 text-zinc-500">
+                            Carregando torrents...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</section>
+
+    </div>

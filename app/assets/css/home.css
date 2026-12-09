@@ -1,0 +1,26 @@
+ *{
+    border-color: #333!important;
+ }
+
+#box-sidebar {
+    transition: width 300ms ease, transform 300ms ease;
+}
+
+#box-sidebar.collapsed {
+    width: 4rem;
+}
+
+
+
+#box-sidebar.collapsed [data-sidebar-label] {
+    display: none;
+}
+
+#box-sidebar:not(.collapsed) {
+    width: 16rem;
+}
+
+input {
+    min-height: 60px !important;
+}
+

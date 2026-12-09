@@ -1,0 +1,138 @@
+
+<div class="px-5 py-8 md:px-8 md:py-10">
+
+      <div class="relative w-full  mb-6">
+
+    <i data-lucide="search"
+       class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-500">
+    </i>
+
+    <input
+        id="searchTorrents"
+        type="search"
+        placeholder="Buscar por nome, categoria, grupo ou uploader..."
+        autocomplete="off"
+        class="w-full h-14 pl-12 pr-12 rounded-2xl
+        bg-[#171717] border border-white/10
+        text-sm text-white placeholder:text-zinc-600
+        outline-none transition-all duration-200
+        hover:border-white/20
+        focus:border-blue-500/60
+        focus:ring-4 focus:ring-blue-500/10"
+    >
+
+    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-600">
+        <i data-lucide="command" class="w-4 h-4"></i>
+    </span>
+
+</div>
+
+<!-- =====================================
+     ÚLTIMOS TORRENTS
+===================================== -->
+
+<section class="mt-10 mb-8">
+
+    <div class="flex items-center justify-between mb-4">
+
+        <div>
+            <h2 class="text-lg font-bold text-white">Últimos Torrents</h2>
+            <p class="text-xs text-zinc-500 mt-1">Últimos torrents aprovados na OMDA</p>
+        </div>
+
+        <div class="flex items-center gap-4">
+
+            <span class="text-sm text-zinc-400">
+                <span id="torrentCount" class="font-bold text-white">0</span>
+                torrents
+            </span>
+
+            <button id="refreshTorrents"
+                type="button"
+                class="w-9 h-9 rounded-lg bg-[#252525] text-zinc-300 hover:bg-[#333] transition">
+                <i data-lucide="refresh-cw" class="w-4 h-4 mx-auto"></i>
+            </button>
+
+        </div>
+    </div>
+
+    <div class="bg-[#171717] rounded-2xl border border-white/10 overflow-hidden">
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[950px]">
+
+                <thead>
+                    <tr class="bg-[#252525] border-b border-white/10">
+                        <th class="px-5 py-4 text-left text-sm font-semibold text-zinc-400">Nome</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tipo</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">↓</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-green-400">S</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-orange-400">L</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">C</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tamanho</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Grupo</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Uploader</th>
+                    </tr>
+                </thead>
+
+                <tbody id="latestTorrents">
+                    <tr>
+                        <td colspan="9" class="text-center py-8 text-zinc-500">
+                            Carregando torrents...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</section>
+<!-- =====================================
+     GOOD TORRENTS
+===================================== -->
+
+<section class="mt-8">
+
+    <div class="flex items-center justify-between mb-4">
+        <div>
+            <h2 class="text-lg font-bold text-white">Good Torrents</h2>
+            <p class="text-xs text-zinc-500 mt-1">Torrents GOLD disponíveis</p>
+        </div>
+
+        <span id="goodTorrentCount"
+              class="text-sm font-semibold text-yellow-400">0</span>
+    </div>
+
+    <div class="bg-[#171717] rounded-2xl border border-white/10 overflow-hidden">
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[950px]">
+
+                <thead>
+                    <tr class="bg-[#252525] border-b border-white/10">
+                        <th class="px-5 py-4 text-left text-sm font-semibold text-zinc-400">Nome</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tipo</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">↓</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-green-400">S</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-orange-400">L</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">C</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tamanho</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Grupo</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Uploader</th>
+                    </tr>
+                </thead>
+
+                <tbody id="goodTorrents">
+                    <tr>
+                        <td colspan="9" class="text-center py-8 text-zinc-500">
+                            Carregando torrents...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</section>
+
+    </div>

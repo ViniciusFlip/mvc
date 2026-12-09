@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entrar — Portal OMDA</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    colors: {
+                        ink: '#050505',
+                        surface: '#101010',
+                        line: '#242424',
+                        soft: '#8A8A8A',
+                        accent: '#013bff'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body class="min-h-screen bg-ink font-sans text-white antialiased">
+
+    <!-- BACKGROUND -->
+
+    <div class="fixed inset-0 z-0">
+
+        <img
+            src="../assets/images/default.webp"
+            alt=""
+            class="h-full w-full object-cover"
+        >
+
+        <div class="absolute inset-0 bg-black/75"></div>
+
+    </div>
+
+
+    <!-- PAGE -->
+
+    <main class="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 py-5">
+
+
+        <!-- VOLTAR -->
+
+        <div class="mb-3 w-full max-w-[400px]">
+
+            <a
+                href="../"
+                class="group inline-flex items-center gap-2 text-[11px] font-medium text-white/40 transition hover:text-white"
+            >
+
+                <i
+                    data-lucide="arrow-left"
+                    class="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5"
+                ></i>
+
+                Voltar para o site
+
+            </a>
+
+        </div>
+
+
+        <!-- CARD -->
+
+        <section class="w-full max-w-[400px] rounded-[24px] border border-white/10 bg-[#101010]/90 p-5 shadow-2xl backdrop-blur-2xl sm:p-6">
+
+
+            <!-- HEADER -->
+
+            <div class="mb-5">
+
+                <div class="mb-4 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-black">
+
+                    <i data-lucide="log-in" class="h-4 w-4"></i>
+
+                </div>
+
+                <h1 class="text-[25px] font-bold leading-tight tracking-[-.04em]">
+                    Entrar
+                </h1>
+
+                <p class="mt-1 text-[12px] text-white/40">
+                    Acesse sua conta no Portal OMDA.
+                </p>
+
+            </div>
+
+
+            <!-- LOGIN -->
+
+            <form id="loginForm" class="space-y-3">
+
+
+                <!-- EMAIL -->
+
+                <div>
+
+                    <label for="email" class="mb-1.5 block text-[11px] font-medium text-white/50">
+                        E-mail
+                    </label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="seu@email.com"
+                        required
+                        class="h-11 w-full rounded-xl border border-white/10 bg-white/[.04] px-4 text-[13px] text-white outline-none transition placeholder:text-white/25 focus:border-blue-500"
+                    >
+
+                </div>
+
+
+                <!-- SENHA -->
+
+                <div>
+
+                    <div class="mb-1.5 flex items-center justify-between">
+
+                        <label for="password" class="text-[11px] font-medium text-white/50">
+                            Senha
+                        </label>
+
+                        <button
+                            id="resetPassword"
+                            type="button"
+                            class="text-[10px] text-white/40 transition hover:text-white"
+                        >
+                            Esqueci minha senha
+                        </button>
+
+                    </div>
+
+                    <input
+                        id="password"
+                        type="password"
+                        autocomplete="current-password"
+                        placeholder="Sua senha"
+                        required
+                        class="h-11 w-full rounded-xl border border-white/10 bg-white/[.04] px-4 text-[13px] text-white outline-none transition placeholder:text-white/25 focus:border-blue-500"
+                    >
+
+                </div>
+
+
+                <!-- ENTRAR -->
+
+                <button
+                    id="loginButton"
+                    type="submit"
+                    class="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-accent text-[12px] font-semibold text-white transition hover:bg-blue-600 disabled:opacity-50"
+                >
+
+                    Entrar
+
+                    <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- RECUPERAÇÃO -->
+
+            <div id="resetPasswordBox" class="mt-3 hidden rounded-xl border border-white/10 bg-white/[.04] p-3">
+
+                <p class="mb-2 text-[11px] font-medium text-white/70">
+                    Recuperar acesso
+                </p>
+
+                <p class="mb-3 text-[10px] leading-4 text-white/35">
+                    Informe seu e-mail acima e solicite o link para redefinir sua senha.
+                </p>
+
+                <button
+                    id="confirmResetPassword"
+                    type="button"
+                    class="w-full rounded-lg bg-white/10 py-2.5 text-[11px] font-medium transition hover:bg-white/15"
+                >
+                    Enviar link de recuperação
+                </button>
+
+            </div>
+
+
+            <!-- GOOGLE -->
+
+            <div id="googleLoginArea">
+
+                <div class="my-4 flex items-center gap-3">
+
+                    <div class="h-px flex-1 bg-white/10"></div>
+
+                    <span class="text-[9px] text-white/25">
+                        OU
+                    </span>
+
+                    <div class="h-px flex-1 bg-white/10"></div>
+
+                </div>
+
+                <button
+                    id="continueWithGoogle"
+                    type="button"
+                    class="flex h-11 w-full items-center justify-center gap-3 rounded-xl border border-white/10 bg-white/[.04] text-[12px] font-medium transition hover:bg-white/[.08]"
+                >
+
+                    <i data-lucide="chrome" class="h-4 w-4"></i>
+
+                    Continuar com Google
+
+                </button>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <p
+                id="loginStatus"
+                role="status"
+                aria-live="polite"
+                class="mt-3 min-h-[16px] text-center text-[10px] text-white/40"
+            ></p>
+
+
+            <!-- CADASTRO -->
+
+            <div class="mt-4 border-t border-white/10 pt-4 text-center">
+
+                <span class="text-[11px] text-white/30">
+                    Ainda não possui uma conta?
+                </span>
+
+                <a
+                    href="./cadastro.html"
+                    class="ml-1 text-[11px] font-semibold text-white transition hover:text-blue-400"
+                >
+                    Criar conta
+                </a>
+
+            </div>
+
+
+            <!-- VERSION -->
+
+            <div class="mt-4 text-center text-[9px] text-white/20">
+                PORTAL OMDA • v1.4
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- LOGIN -->
+
+    <script type="module" src="./sysops.js?v=2.3.0"></script>
+
+
+    <!-- INTERFACE -->
+
+    <script>
+
+        lucide.createIcons();
+
+        const resetButton = document.getElementById("resetPassword");
+        const resetBox = document.getElementById("resetPasswordBox");
+        const confirmReset = document.getElementById("confirmResetPassword");
+
+        resetButton.addEventListener("click", () => {
+
+            resetBox.classList.toggle("hidden");
+
+        });
+
+        confirmReset.addEventListener("click", () => {
+
+            document.getElementById("resetPassword").click();
+
+        });
+
+    </script>
+
+</body>
+</html>

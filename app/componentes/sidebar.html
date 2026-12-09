@@ -1,0 +1,229 @@
+
+<!-- SIDEBAR -->
+
+<div class="flex h-full flex-col gap-3 overflow-x-hidden overflow-y-auto p-3">
+
+   <!-- PERFIL -->
+<section
+    data-auth="logged"
+    data-display="block"
+    class="user-card sidebar-expand-only">
+
+    <div data-sidebar-label class="sidebar-card relative overflow-hidden rounded-[28px] backdrop-blur-xl">
+
+        <div
+            class="absolute -top-20 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full blur-3xl"
+            style="background:var(--accent-soft);">
+        </div>
+
+        <div class="relative px-5 pb-5">
+            <div class="flex flex-col items-center">
+
+                <h3
+                    class="mt-4 max-w-full truncate text-center text-lg font-bold tracking-wide text-[var(--text)]"
+                    data-user-name>
+                </h3>
+
+                <span
+                    data-user-role
+                    class="mt-2 rounded-full px-3 py-1 text-[10px] uppercase tracking-widest"
+                    style="background:var(--accent-soft);border:1px solid var(--border);color:var(--accent);">
+                </span>
+
+                <span
+                    data-user-email
+                    class="mt-2 max-w-full truncate text-center text-xs text-[var(--muted)]">
+                </span>
+
+                <!-- UPLOADS -->
+                <div class="mt-5 flex w-full items-center justify-between rounded-xl border px-4 py-3"
+                    style="background:var(--accent-soft);border-color:var(--border);">
+
+                    <span class="text-xs font-medium text-[var(--muted)]">
+                        Torrents enviados
+                    </span>
+
+                    <span
+                        data-user-uploads
+                        class="text-lg font-bold"
+                        style="color:var(--accent);">
+                        0
+                    </span>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- PERFIL VISITANTE -->
+    <section
+        data-auth="guest"
+        data-display="block"
+        
+        class="sidebar-card sidebar-expand-only rounded-[28px] p-5 text-center">
+
+        <i data-lucide="user-round" class="mx-auto h-8 w-8 text-[var(--text-muted)]"></i>
+
+        <h3 class="mt-3 font-bold text-[var(--text)]">
+            Bem-vindo ao OMDA
+        </h3>
+
+        <p class="mt-2 text-xs text-[var(--text-muted)]">
+            Entre.
+        </p>
+
+        <a
+            href="./auth/"
+            class="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2 text-sm text-white">
+
+            Entrar
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </a>
+    </section>
+
+    <!-- MENU PRINCIPAL -->
+    <section
+        data-auth="logged"
+        data-display="block"
+        class="sidebar-card rounded-[28px]">
+
+        <nav class="space-y-1.5">
+
+            <a href="#" data-page="whome"
+                title="Home"
+                class="sidebar-item group flex items-center gap-3 rounded-[18px] transition-all duration-200">
+
+                <span class="sidebar-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all">
+                    <i data-lucide="whome" class="h-4 w-4"></i>
+                </span>
+
+                <span data-sidebar-label class="sidebar-text">Home</span>
+            </a>
+
+            <a href="#" data-page="uploads"
+                title="Uploads"
+                class="sidebar-item group flex items-center gap-3 rounded-[18px]  transition-all duration-200">
+
+                <span class="sidebar-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all">
+                    <i data-lucide="cloud-upload" class="h-4 w-4"></i>
+                </span>
+
+                <span data-sidebar-label class="sidebar-text">Uploads</span>
+            </a>
+  <a href="#" data-page="aprovetor"
+                title="Torrents"
+                class="sidebar-item group flex items-center gap-3 rounded-[18px] transition-all duration-200">
+
+                <span class="sidebar-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all">
+                    <i data-lucide="table" class="h-4 w-4"></i>
+                </span>
+
+                <span data-sidebar-label class="sidebar-text">Gerenciar Torrents</span>
+            </a>
+            <a href="#" data-page="torrents"
+                title="Torrents"
+                class="sidebar-item group flex items-center gap-3 rounded-[18px] transition-all duration-200">
+
+                <span class="sidebar-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all">
+                    <i data-lucide="table" class="h-4 w-4"></i>
+                </span>
+
+                <span data-sidebar-label class="sidebar-text">Torrents</span>
+            </a>
+
+            <a href="#" data-page="usuarios"
+                title="Usuários"
+                class="sidebar-item group flex items-center gap-3 rounded-[18px] transition-all duration-200">
+
+                <span class="sidebar-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all">
+                    <i data-lucide="users" class="h-4 w-4"></i>
+                </span>
+
+                <span data-sidebar-label class="sidebar-text">Usuários</span>
+            </a>
+
+        </nav>
+    </section>
+
+    <!-- CONFIGURAÇÕES -->
+    <section
+        data-auth="logged"
+        data-display="block"
+        class="sidebar-card hidden rounded-[28px] ">
+
+        <nav class="space-y-1.5">
+
+            <button type="button" data-acao="alternar-tema"
+                title="Alternar aparência"
+                class="sidebar-item group flex w-full items-center gap-3 rounded-[18px] transition-all">
+
+                <span class="sidebar-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all">
+                    <i data-lucide="sun-moon" class="h-4 w-4"></i>
+                </span>
+
+                <span data-sidebar-label class="sidebar-text">Alternar aparência</span>
+            </button>
+
+            <button type="button" data-acao="restaurar-tema"
+                title="Restaurar aparência"
+                class="sidebar-item group flex w-full items-center gap-3 rounded-[18px] transition-all">
+
+                <span class="sidebar-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all">
+                    <i data-lucide="rotate-ccw" class="h-4 w-4"></i>
+                </span>
+
+                <span data-sidebar-label class="sidebar-text">Restaurar aparência</span>
+            </button>
+
+            <div class="sidebar-dropdown mt-1">
+
+                <button type="button"
+                    class="dropdown-toggle sidebar-item group flex w-full items-center justify-between rounded-[18px] transition-all">
+
+                    <span class="flex items-center gap-3">
+                        <span class="sidebar-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all">
+                            <i data-lucide="settings" class="h-4 w-4"></i>
+                        </span>
+
+                        <span data-sidebar-label class="sidebar-text">Configurações</span>
+                    </span>
+
+                    <i data-lucide="chevron-down"
+                        class="dropdown-arrow sidebar-text h-4 w-4 transition-transform duration-300">
+                    </i>
+                </button>
+
+                <div class="dropdown-menu ml-5 mt-1 hidden space-y-1 border-l pl-5">
+
+                    <a href="#" data-page="siteconfig"
+                        class="dropdown-item group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all">
+
+                        <i data-lucide="globe" class="h-4 w-4"></i>
+                        <span data-sidebar-label>Configurações do site</span>
+                    </a>
+
+                </div>
+            </div>
+
+        </nav>
+    </section>
+
+    <!-- RODAPÉ / COLAPSAR -->
+    <div
+        data-auth="logged"
+        data-display="flex"
+        class="mt-auto flex items-center justify-center p-2">
+
+        <button
+            type="button"
+            onclick="toggleSidebar()"
+            aria-label="Expandir ou recolher sidebar"
+            class="sidebar-collapse flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all">
+
+            <i data-lucide="panel-left-close" class="h-4 w-4"></i>
+        </button>
+
+    </div>
+
+</div>

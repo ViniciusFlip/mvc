@@ -1,0 +1,185 @@
+
+<div class="max-w-6xl mx-auto p-4 md:p-8 text-zinc-200">
+
+    <!-- HEADER -->
+    <div class="mb-8">
+        <h1 class="text-2xl font-bold text-white">Meu Perfil</h1>
+        <p class="text-sm text-zinc-500 mt-1">Gerencie suas informações e acompanhe sua atividade.</p>
+    </div>
+
+    <!-- PERFIL -->
+    <div class="bg-[#202124] border border-white/10 rounded-xl p-6 mb-6">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+
+            <div class="relative">
+                <img
+                    src="https://placehold.co/120x120/303030/ffffff?text=USER"
+                    alt="Avatar"
+                    class="w-28 h-28 rounded-full object-cover border-4 border-[#303030]"
+                >
+                <span class="absolute bottom-1 right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-[#202124]"></span>
+            </div>
+
+            <div class="flex-1 text-center sm:text-left">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <h2 class="text-2xl font-bold text-white">Vinicius</h2>
+                    <span class="text-xs bg-blue-500/15 text-blue-400 px-3 py-1 rounded-full">Uploader</span>
+                </div>
+
+                <p class="text-sm text-zinc-500 mt-1">usuario@exemplo.com</p>
+
+                <p class="text-xs text-zinc-600 mt-3">
+                    <i data-lucide="calendar" class="w-3 h-3 inline-block mr-1"></i>
+                    Membro desde 28/11/2026
+                </p>
+            </div>
+
+            <button class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium">
+                <i data-lucide="pencil" class="w-4 h-4 inline-block mr-1"></i>
+                Editar perfil
+            </button>
+        </div>
+    </div>
+
+    <!-- ESTATÍSTICAS -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+
+        <div class="bg-[#202124] border border-white/10 rounded-xl p-5">
+            <i data-lucide="upload-cloud" class="w-5 h-5 text-blue-400 mb-3"></i>
+            <p class="text-2xl font-bold text-white">24</p>
+            <p class="text-xs text-zinc-500 mt-1">Torrents enviados</p>
+        </div>
+
+        <div class="bg-[#202124] border border-white/10 rounded-xl p-5">
+            <i data-lucide="download" class="w-5 h-5 text-green-400 mb-3"></i>
+            <p class="text-2xl font-bold text-white">1.250</p>
+            <p class="text-xs text-zinc-500 mt-1">Downloads</p>
+        </div>
+
+        <div class="bg-[#202124] border border-white/10 rounded-xl p-5">
+            <i data-lucide="hard-drive" class="w-5 h-5 text-purple-400 mb-3"></i>
+            <p class="text-2xl font-bold text-white">85 GB</p>
+            <p class="text-xs text-zinc-500 mt-1">Enviado</p>
+        </div>
+
+        <div class="bg-[#202124] border border-white/10 rounded-xl p-5">
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 mb-3"></i>
+            <p class="text-2xl font-bold text-white">Gold</p>
+            <p class="text-xs text-zinc-500 mt-1">Categoria</p>
+        </div>
+
+    </div>
+
+    <!-- CONTEÚDO -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- DADOS DA CONTA -->
+        <div class="bg-[#202124] border border-white/10 rounded-xl p-6">
+            <h3 class="font-bold text-white mb-5">Informações da conta</h3>
+
+            <div class="space-y-5">
+
+                <div>
+                    <p class="text-xs text-zinc-500 mb-1">Nome de usuário</p>
+                    <p class="text-sm text-white">Vinicius</p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-zinc-500 mb-1">E-mail</p>
+                    <p class="text-sm text-white">usuario@exemplo.com</p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-zinc-500 mb-1">ID do usuário</p>
+                    <p class="text-sm text-zinc-400 break-all">uid-exemplo-123456</p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-zinc-500 mb-1">Último acesso</p>
+                    <p class="text-sm text-white">Hoje</p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-zinc-500 mb-1">Status</p>
+                    <span class="text-xs text-green-400">● Conta ativa</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TORRENTS RECENTES -->
+        <div class="lg:col-span-2 bg-[#202124] border border-white/10 rounded-xl p-6">
+
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="font-bold text-white">Torrents enviados</h3>
+                <a href="#" class="text-xs text-blue-400 hover:text-blue-300">Ver todos</a>
+            </div>
+
+            <div class="space-y-4">
+
+                <div class="flex items-center gap-3 border-b border-white/5 pb-4">
+                    <div class="w-10 h-10 rounded-lg bg-[#303030] flex items-center justify-center">
+                        <i data-lucide="film" class="w-5 h-5 text-zinc-400"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-white truncate">Anime - Temporada Completa</p>
+                        <p class="text-xs text-zinc-500">28/11/2026 · 8.5 GB</p>
+                    </div>
+                    <span class="text-xs text-green-400">Aprovado</span>
+                </div>
+
+                <div class="flex items-center gap-3 border-b border-white/5 pb-4">
+                    <div class="w-10 h-10 rounded-lg bg-[#303030] flex items-center justify-center">
+                        <i data-lucide="film" class="w-5 h-5 text-zinc-400"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-white truncate">Anime - Episódios 01 ao 12</p>
+                        <p class="text-xs text-zinc-500">25/11/2026 · 4.2 GB</p>
+                    </div>
+                    <span class="text-xs text-yellow-400">Pendente</span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-[#303030] flex items-center justify-center">
+                        <i data-lucide="film" class="w-5 h-5 text-zinc-400"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-white truncate">Anime - Filme</p>
+                        <p class="text-xs text-zinc-500">20/11/2026 · 2.1 GB</p>
+                    </div>
+                    <span class="text-xs text-green-400">Aprovado</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- AÇÕES -->
+    <div class="bg-[#202124] border border-white/10 rounded-xl p-6 mt-6">
+        <h3 class="font-bold text-white mb-4">Configurações</h3>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+            <button class="flex items-center gap-2 px-4 py-3 rounded-lg bg-[#303030] hover:bg-[#383838] text-sm">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+                Alterar senha
+            </button>
+
+            <button class="flex items-center gap-2 px-4 py-3 rounded-lg bg-[#303030] hover:bg-[#383838] text-sm">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                Notificações
+            </button>
+
+            <button class="flex items-center gap-2 px-4 py-3 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-sm">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+                Sair da conta
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+</script>

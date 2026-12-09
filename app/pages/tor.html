@@ -1,0 +1,295 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMDA — Gerenciar Torrents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#111] text-white min-h-screen p-4 md:p-8">
+
+<div class="max-w-6xl mx-auto">
+
+    <!-- HEADER -->
+    <header class="flex items-center justify-between mb-8">
+        <div>
+            <h1 class="text-2xl font-bold">Torrents</h1>
+            <p class="text-sm text-zinc-500">Gerenciamento do Firestore</p>
+        </div>
+
+        <button onclick="location.reload()"
+            class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20">
+            Atualizar
+        </button>
+    </header>
+
+    <!-- FORMULÁRIO -->
+    <section class="bg-[#1b1b1b] border border-white/10 rounded-2xl p-6 mb-8">
+
+        <div class="flex justify-between items-center mb-5">
+            <h2 id="formTitle" class="font-bold text-lg">Novo torrent</h2>
+            <span id="status" class="text-xs text-zinc-500">Conectando...</span>
+        </div>
+
+        <form id="torrentForm" class="grid gap-4">
+
+            <input type="hidden" id="torrentId">
+
+            <div>
+                <label class="block text-sm text-zinc-400 mb-2">
+                    Nome
+                </label>
+
+                <input id="nome" required
+                    placeholder="Nome do torrent"
+                    class="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-[#5864be]">
+            </div>
+
+            <div>
+                <label class="block text-sm text-zinc-400 mb-2">
+                    Arquivo
+                </label>
+
+                <input id="arquivo" required
+                    placeholder="arquivo.torrent"
+                    class="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-[#5864be]">
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+
+                <button type="submit" id="saveBtn"
+                    class="px-6 py-3 rounded-xl bg-[#5864be] font-semibold hover:opacity-90">
+                    Salvar torrent
+                </button>
+
+                <button type="button" id="cancelBtn"
+                    class="hidden px-6 py-3 rounded-xl bg-white/10">
+                    Cancelar edição
+                </button>
+
+            </div>
+
+        </form>
+    </section>
+
+    <!-- LISTAGEM -->
+    <section class="bg-[#1b1b1b] border border-white/10 rounded-2xl overflow-hidden">
+
+        <div class="p-5 border-b border-white/10 flex justify-between">
+            <h2 class="font-bold">Registros cadastrados</h2>
+            <span id="total" class="text-sm text-zinc-400">0 torrents</span>
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm text-left">
+
+                <thead class="bg-[#252525] text-zinc-400">
+                    <tr>
+                        <th class="px-5 py-4">Nome</th>
+                        <th class="px-5 py-4">Arquivo</th>
+                        <th class="px-5 py-4">Criado em</th>
+                        <th class="px-5 py-4 text-right">Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="torrentList">
+                    <tr>
+                        <td colspan="4" class="text-center py-10 text-zinc-500">
+                            Carregando...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+    </section>
+
+    <p id="message" class="mt-5 text-sm text-zinc-400"></p>
+
+</div>
+
+ 
+</body>
+</html>
+
+<hr>
+<hr>
+<hr>
+<hr>
+
+<!-- TABLE -->
+ 
+ <div class="overflow-x-auto mt-5">
+                  <table class="w-full">
+                     <thead>
+                        <tr class="bg-[#252525] border-b border-white/10">
+                           <th class="px-5 py-4 text-left text-sm font-semibold text-zinc-400">
+                              Nome
+                           </th>
+                           <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">
+                              Tipo
+                           </th>
+                           <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">
+                              ↓
+                           </th>
+                           <th class="px-4 py-4 text-center text-sm font-semibold text-green-400">
+                              S
+                           </th>
+                           <th class="px-4 py-4 text-center text-sm font-semibold text-orange-400">
+                              L
+                           </th>
+                           <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">
+                              C
+                           </th>
+                           <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">
+                              Tamanho
+                           </th>
+                           <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">
+                              Grupo
+                           </th>
+                           <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">
+                              Uploader
+                           </th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        <!-- ITEM -->
+                        <tr class="border-b border-white/5 hover:bg-white/5 transition">
+                           <td class="px-5 py-4">
+                              <div class="flex items-center gap-3">
+                                 <div class="w-10 h-10 rounded-xl bg-[#5864be]/20 flex items-center justify-center">
+                                      <img src="assets/images/free.gif" alt="" srcset="">
+                                 </div>
+                                 <div>
+                                    <p class="font-semibold text-white">
+                                     Jin-Roh [BD][988p][HEVC][AAC]
+                                    </p>
+                                    <p class="text-xs text-zinc-500">
+                                       Filme • HEVC • AAC
+                                    </p>
+                                 </div>
+                              </div>
+                           </td>
+                           <td class="text-center text-zinc-300">
+                              Filme
+                           </td>
+                           <td class="text-center">
+                              <button class="w-9 h-9 rounded-lg bg-[#5864be] text-white hover:opacity-90">
+                              ↓
+                              </button>
+                           </td>
+                           <td class="text-center font-bold text-green-400">
+                              7
+                           </td>
+                           <td class="text-center font-bold text-orange-400">
+                              1
+                           </td>
+                           <td class="text-center text-zinc-300">
+                              7
+                           </td>
+                           <td class="text-center text-zinc-300">
+                              662.81 MB
+                           </td>
+                           <td class="text-center text-[#93a0ff] font-medium">
+                              ANSK
+                           </td>
+                           <td class="text-center text-zinc-300">
+                              MarchinPossum
+                           </td>
+                        </tr>
+                        <!-- ITEM -->
+                        <tr class="border-b border-white/5 hover:bg-white/5 transition">
+                           <td class="px-5 py-4">
+                              <div class="flex items-center gap-3">
+                                 <div class="w-10 h-10 rounded-xl bg-[#5864be]/20 flex items-center justify-center">
+                                      <img src="assets/images/free.gif" alt="" srcset="">
+                                 </div>
+                                 <div>
+                                    <p class="font-semibold text-white">
+                                       Digimon Adventure: Bokura no War Game
+                                    </p>
+                                    <p class="text-xs text-zinc-500">
+                                       Filme • 1080p • H264
+                                    </p>
+                                 </div>
+                              </div>
+                           </td>
+                           <td class="text-center text-zinc-300">
+                              Filme
+                           </td>
+                           <td class="text-center">
+                              <button class="w-9 h-9 rounded-lg bg-[#5864be] text-white">
+                              ↓
+                              </button>
+                           </td>
+                           <td class="text-center font-bold text-green-400">
+                              10
+                           </td>
+                           <td class="text-center font-bold text-orange-400">
+                              0
+                           </td>
+                           <td class="text-center text-zinc-300">
+                              28
+                           </td>
+                           <td class="text-center text-zinc-300">
+                              1.4 GB
+                           </td>
+                           <td class="text-center text-[#93a0ff] font-medium">
+                              FK
+                           </td>
+                           <td class="text-center text-zinc-300">
+                              cinzento007
+                           </td>
+                        </tr>
+                        <!-- ITEM -->
+                        <tr class="hover:bg-white/5 transition">
+                           <td class="px-5 py-4">
+                              <div class="flex items-center gap-3">
+                                 <div class="w-10 h-10 rounded-xl bg-[#5864be]/20 flex items-center justify-center">
+                                      <img src="assets/images/free.gif" alt="" srcset="">
+                                 </div>
+                                 <div>
+                                    <p class="font-semibold text-white">
+                                       Demon Slayer Hashira Training Arc
+                                    </p>
+                                    <p class="text-xs text-zinc-500">
+                                       Anime • 4K • H265
+                                    </p>
+                                 </div>
+                              </div>
+                           </td>
+                           <td class="text-center text-zinc-300">
+                              Anime
+                           </td>
+                           <td class="text-center">
+                              <button class="w-9 h-9 rounded-lg bg-[#5864be] text-white">
+                              ↓
+                              </button>
+                           </td>
+                           <td class="text-center font-bold text-green-400">
+                              201
+                           </td>
+                           <td class="text-center font-bold text-orange-400">
+                              12
+                           </td>
+                           <td class="text-center text-zinc-300">
+                              631
+                           </td>
+                           <td class="text-center text-zinc-300">
+                              12.4 GB
+                           </td>
+                           <td class="text-center text-[#93a0ff] font-medium">
+                              Fênix
+                           </td>
+                           <td class="text-center text-zinc-300">
+                              Admin
+                           </td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
