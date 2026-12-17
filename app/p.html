@@ -1,0 +1,1330 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internet Banking | Protótipo</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+ --blue:#005CA9;
+ --dark-blue:#004B8D;
+ --yellow:#F5A623;
+ --line:#dedede;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#f3f5f8;
+ color:#292929;
+ font-family:Arial,Helvetica,sans-serif;
+}
+
+button,input{font-family:inherit}
+button{cursor:pointer;transition:.2s}
+
+.screen{display:none}
+.screen.active{display:block}
+
+.primary{background:var(--blue);color:white}
+.primary:hover{background:var(--dark-blue)}
+.blue{color:var(--blue)}
+
+.bank-header{
+ background:white;
+ border-bottom:1px solid #e5e7eb;
+}
+
+.bank-logo{
+ font-size:27px;
+ font-weight:900;
+ letter-spacing:-1.5px;
+ color:var(--blue);
+ font-style:italic;
+}
+
+.bank-logo span{color:var(--yellow)}
+
+.card{
+ background:white;
+ border:1px solid #e8e8e8;
+ border-radius:14px;
+}
+
+.shortcut{
+ min-height:135px;
+ background:white;
+ border:1px solid #e8e8e8;
+ border-radius:14px;
+ padding:19px;
+ text-align:left;
+}
+
+.shortcut:hover{
+ border-color:var(--blue);
+ transform:translateY(-2px);
+}
+
+.field{
+ width:100%;
+ padding:15px;
+ border:1px solid #d8dce2;
+ border-radius:9px;
+ outline:none;
+ background:white;
+}
+
+.field:focus{border-color:var(--blue)}
+
+.step-indicator{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ margin:24px 0;
+}
+
+.step-dot{
+ height:7px;
+ flex:1;
+ border-radius:10px;
+ background:#ddd;
+}
+
+.step-dot.done{background:var(--blue)}
+
+.zigzag{
+ height:14px;
+ background:
+ linear-gradient(135deg,white 50%,transparent 50%) 0 0/28px 28px,
+ linear-gradient(225deg,white 50%,transparent 50%) 0 0/28px 28px;
+ background-color:var(--blue);
+}
+
+.receipt{
+ width:100%;
+ max-width:730px;
+ margin:24px auto;
+ background:white;
+ box-shadow:0 2px 18px #0000000c;
+}
+
+.receipt-header{
+ background:var(--blue);
+ color:white;
+ padding:28px 28px 0;
+}
+
+.receipt-logo{
+ font-size:42px;
+ font-weight:900;
+ font-style:italic;
+ letter-spacing:-2px;
+}
+
+.receipt-logo span{color:var(--yellow)}
+
+.receipt-heading{
+ font-size:32px;
+ font-weight:800;
+ padding:30px 0 25px;
+}
+
+.demo-stamp{
+ display:inline-block;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1px;
+ border:1px solid white;
+ padding:8px 11px;
+ border-radius:3px;
+ margin-bottom:20px;
+}
+
+.receipt-body{padding:30px 28px}
+
+.receipt-section{margin-bottom:48px}
+
+.receipt-title{
+ color:var(--blue);
+ font-size:27px;
+ font-weight:800;
+ margin-bottom:10px;
+}
+
+.receipt-date{
+ color:#858585;
+ font-size:19px;
+}
+
+.receipt-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ gap:18px;
+ padding:16px 0;
+ border-top:1px solid var(--line);
+ font-size:18px;
+}
+
+.receipt-label{
+ color:var(--blue);
+ flex-shrink:0;
+}
+
+.receipt-value{
+ color:#242424;
+ text-align:right;
+ overflow-wrap:anywhere;
+ max-width:65%;
+}
+
+.receipt-footer{
+ background:var(--blue);
+ color:white;
+ padding:30px 28px 38px;
+ font-size:17px;
+ line-height:1.6;
+}
+
+.receipt-footer p{margin-bottom:20px}
+
+.notice{
+ background:#fff8e7;
+ border:1px solid #f0dda9;
+ color:#755516;
+ padding:13px;
+ border-radius:9px;
+ font-size:13px;
+ line-height:1.5;
+}
+
+.contact-remove{
+ color:#9ca3af;
+ padding:9px;
+ border-radius:8px;
+}
+
+.contact-remove:hover{
+ background:#fff1f2;
+ color:#dc2626;
+}
+
+@media(max-width:600px){
+ .receipt{margin:0;box-shadow:none}
+ .receipt-header{padding:24px 22px 0}
+ .receipt-body{padding:26px 22px}
+ .receipt-heading{font-size:28px}
+ .receipt-title{font-size:24px}
+ .receipt-row{font-size:16px;gap:10px}
+ .receipt-date{font-size:17px}
+ .receipt-footer{padding:26px 22px;font-size:15px}
+}
+
+
+@media print {
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html, body {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #receipt,
+  #receipt * {
+    visibility: visible !important;
+  }
+
+  #receipt {
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .receipt {
+    width: 210mm !important;
+    max-width: none !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .receipt-header {
+    padding: 12mm 14mm 0 !important;
+    flex-shrink: 0;
+  }
+
+  .receipt-logo {
+    font-size: 32px !important;
+  }
+
+  .receipt-heading {
+    font-size: 25px !important;
+    padding: 12mm 0 8mm !important;
+  }
+
+  .demo-stamp {
+    font-size: 9px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .receipt-body {
+    padding: 9mm 14mm !important;
+    flex: 1;
+  }
+
+  .receipt-section {
+    margin-bottom: 9mm !important;
+  }
+
+  .receipt-title {
+    font-size: 20px !important;
+    margin-bottom: 5px !important;
+  }
+
+  .receipt-date {
+    font-size: 13px !important;
+  }
+
+  .receipt-row {
+    font-size: 13px !important;
+    padding: 8px 0 !important;
+  }
+
+  .receipt-footer {
+    padding: 9mm 14mm !important;
+    font-size: 12px !important;
+    flex-shrink: 0;
+  }
+
+  .receipt-footer p {
+    margin-bottom: 10px !important;
+  }
+
+  .zigzag {
+    flex-shrink: 0;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="bank-header no-print">
+ <div class="max-w-6xl mx-auto px-5 py-4 flex justify-between items-center">
+
+  <div>
+   
+   <div class="bank-logo" style="
+    display: flex;
+    align-items: center;
+"><img style="
+    width: 119px;
+" src="lg.png"><span>.</span></div>
+   <div class="text-xs text-slate-400 tracking-wider">
+    INTERNET BANKING
+   </div>
+  </div>
+
+  <div class="flex items-center gap-3">
+   <div class="text-right">
+    <div class="font-bold text-sm">Cinthia Regina Moreira</div>
+    <div class="text-xs text-slate-400">
+     Agência 0001 · Conta 12345-6
+    </div>
+   </div>
+
+   <div class="rounded-full w-10 h-10 flex items-center justify-center font-bold text-white"
+    style="background:var(--blue)">C</div>
+  </div>
+
+ </div>
+</header>
+
+<main class="max-w-6xl mx-auto p-4 md:p-8 no-print">
+
+<!-- HOME -->
+<section id="home" class="screen active">
+
+ <div class="mt-4">
+  <p class="text-sm text-slate-500">Olá, Cinthia!</p>
+  <h1 class="text-2xl md:text-3xl font-bold mt-1">
+   Bem-vinda ao seu banco.
+  </h1>
+  <p class="text-sm text-slate-500 mt-2">
+   Confira sua conta e movimentações.
+  </p>
+ </div>
+
+ <!-- SALDO -->
+ <div class="primary rounded-2xl p-6 md:p-8 mt-7 shadow-sm">
+
+  <div class="flex justify-between items-center">
+   <div>
+    <p class="text-sm text-blue-100">Saldo disponível</p>
+    <div id="balance" class="text-4xl font-bold mt-2">
+     R$ 8.450,00
+    </div>
+   </div>
+
+   <i data-lucide="wallet" class="w-9 h-9 opacity-70"></i>
+  </div>
+
+  <div class="border-t border-white/20 mt-6 pt-4 text-sm text-blue-100">
+   Conta corrente · Agência 0001
+  </div>
+
+ </div>
+
+ <!-- ATALHOS -->
+ <div class="mt-9">
+
+  <h2 class="font-bold text-lg mb-4">Acesso rápido</h2>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+
+   <button onclick="go('pix')" class="shortcut">
+    <i data-lucide="arrow-left-right" class="blue w-6 h-6"></i>
+    <div class="font-bold mt-5">Fazer PIX</div>
+    <div class="text-xs text-slate-400 mt-1">Transferir dinheiro</div>
+   </button>
+
+   <button onclick="go('boleto')" class="shortcut">
+    <i data-lucide="barcode" class="blue w-6 h-6"></i>
+    <div class="font-bold mt-5">Pagar boleto</div>
+    <div class="text-xs text-slate-400 mt-1">Pagar contas</div>
+   </button>
+
+   <button onclick="go('cards')" class="shortcut">
+    <i data-lucide="credit-card" class="blue w-6 h-6"></i>
+    <div class="font-bold mt-5">Cartões</div>
+    <div class="text-xs text-slate-400 mt-1">Meus cartões</div>
+   </button>
+
+   <button onclick="go('statement')" class="shortcut">
+    <i data-lucide="receipt" class="blue w-6 h-6"></i>
+    <div class="font-bold mt-5">Extrato</div>
+    <div class="text-xs text-slate-400 mt-1">Movimentações</div>
+   </button>
+
+  </div>
+ </div>
+
+ <!-- MOVIMENTAÇÕES -->
+ <div class="card p-5 mt-7">
+
+  <div class="flex justify-between items-center">
+   <h2 class="font-bold">Últimas movimentações</h2>
+   <button onclick="go('statement')" class="blue text-sm font-bold">
+    Ver extrato
+   </button>
+  </div>
+
+  <div id="history" class="text-sm text-slate-400 mt-5">
+   Nenhuma movimentação registrada.
+  </div>
+
+ </div>
+
+</section>
+
+<!-- PIX / CONTATOS -->
+<section id="pix" class="screen max-w-2xl mx-auto">
+
+ <button onclick="go('home')" class="blue font-bold mb-5">
+  ← Voltar
+ </button>
+
+ <h1 class="text-2xl font-bold">Enviar PIX</h1>
+ <p class="text-sm text-slate-500 mt-2">
+  Escolha como deseja localizar o destinatário.
+ </p>
+
+ <div class="step-indicator">
+  <div class="step-dot done"></div>
+  <div class="step-dot"></div>
+  <div class="step-dot"></div>
+ </div>
+
+ <!-- CHAVE PIX -->
+ <div class="card p-5 md:p-7">
+
+  <label class="font-bold text-sm">Chave PIX</label>
+
+  <input id="key" class="field mt-3"
+   placeholder="CPF, e-mail, telefone ou chave aleatória">
+
+  <button onclick="selectKey()"
+   class="primary w-full rounded-lg p-4 mt-4 font-bold">
+   Continuar
+  </button>
+
+ </div>
+
+ <!-- CADASTRO -->
+ <div class="mt-8">
+
+  <div class="flex justify-between items-center mb-4">
+   <h2 class="font-bold">Contatos recentes</h2>
+   <span id="contactCount" class="text-xs text-slate-400"></span>
+  </div>
+
+  <div class="card p-5 mb-5">
+
+   <h3 class="font-bold text-sm mb-4">Adicionar contato</h3>
+
+   <div class="space-y-3">
+
+    <input id="contactName" class="field"
+     placeholder="Nome completo">
+
+    <input id="contactKey" class="field"
+     placeholder="Chave PIX">
+
+    <input id="contactBank" class="field"
+     placeholder="Instituição financeira">
+
+   </div>
+
+   <button onclick="addContact()"
+    class="primary w-full rounded-lg p-3 mt-4 font-bold">
+    <i data-lucide="plus" class="inline w-4"></i>
+    Adicionar contato
+   </button>
+
+  </div>
+
+  <div id="contacts" class="space-y-3"></div>
+
+ </div>
+
+</section>
+
+<!-- VALOR -->
+<section id="amount" class="screen max-w-2xl mx-auto">
+
+ <button onclick="go('pix')" class="blue font-bold mb-5">
+  ← Voltar
+ </button>
+
+ <h1 class="text-2xl font-bold">Valor da transferência</h1>
+
+ <div class="step-indicator">
+  <div class="step-dot done"></div>
+  <div class="step-dot done"></div>
+  <div class="step-dot"></div>
+ </div>
+
+ <div class="card p-6">
+
+  <p class="text-sm text-slate-500">Destinatário</p>
+  <p id="recipient" class="font-bold mt-2"></p>
+  <p id="recipientKey" class="text-sm text-slate-400 mt-1"></p>
+  <p id="recipientBank" class="text-sm blue mt-1"></p>
+
+  <div class="border-t my-6"></div>
+
+  <label class="text-sm text-slate-500">
+   Quanto deseja transferir?
+  </label>
+
+  <div class="flex items-center mt-4">
+   <span class="text-2xl font-bold mr-3">R$</span>
+   <input id="amountValue" type="number" min="0.01" step="0.01"
+    placeholder="0,00"
+    class="w-full text-4xl font-bold outline-none">
+  </div>
+
+  <div class="text-xs text-slate-400 mt-4">
+   Saldo disponível: <span id="available">R$ 8.450,00</span>
+  </div>
+
+  <button onclick="nextReview()"
+   class="primary w-full rounded-lg p-4 mt-8 font-bold">
+   Continuar
+  </button>
+
+ </div>
+
+</section>
+
+<!-- REVISÃO -->
+<section id="review" class="screen max-w-2xl mx-auto">
+
+ <button onclick="go('amount')" class="blue font-bold mb-5">
+  ← Voltar
+ </button>
+
+ <h1 class="text-2xl font-bold">Confirme os dados</h1>
+
+ <div class="step-indicator">
+  <div class="step-dot done"></div>
+  <div class="step-dot done"></div>
+  <div class="step-dot done"></div>
+ </div>
+
+ <div class="card p-6">
+
+  <p class="text-sm text-slate-500">Valor da transferência</p>
+  <div id="reviewValue" class="text-4xl font-bold blue mt-2"></div>
+
+  <div class="border-t my-6"></div>
+
+  <p class="text-xs text-slate-400 font-bold">RECEBEDOR</p>
+  <p id="reviewName" class="font-bold mt-2"></p>
+  <p id="reviewKey" class="text-sm text-slate-500 mt-1 break-all"></p>
+  <p id="reviewBank" class="text-sm blue mt-1"></p>
+
+  <div class="border-t my-6"></div>
+
+  <p class="text-xs text-slate-400 font-bold">PAGADOR</p>
+  <p class="font-bold mt-2">Cinthia Regina Moreira</p>
+  <p class="text-sm text-slate-500">CAIXA ECONÔMICA FEDERAL</p>
+
+  <div class="notice mt-6">
+ 
+  </div>
+
+  <button onclick="finish()"
+   class="primary w-full rounded-lg p-4 mt-6 font-bold">
+   Concluir transferência
+  </button>
+
+ </div>
+
+</section>
+
+<!-- BOLETO -->
+<section id="boleto" class="screen max-w-2xl mx-auto">
+
+ <button onclick="go('home')" class="blue font-bold mb-5">
+  ← Voltar
+ </button>
+
+ <h1 class="text-2xl font-bold">Pagar boleto</h1>
+
+ <div class="card p-6 mt-6">
+  <i data-lucide="barcode" class="blue w-8 h-8"></i>
+  <p class="font-bold mt-4">Pagamento de boletos</p>
+  <p class="text-sm text-slate-500 mt-2">
+   Funcionalidade disponível em uma próxima etapa do protótipo.
+  </p>
+ </div>
+
+</section>
+
+<!-- CARTÕES -->
+<section id="cards" class="screen max-w-2xl mx-auto">
+
+ <button onclick="go('home')" class="blue font-bold mb-5">
+  ← Voltar
+ </button>
+
+ <h1 class="text-2xl font-bold">Meus cartões</h1>
+
+ <div class="primary rounded-2xl p-7 mt-6">
+  <div class="font-bold text-xl">BANK.</div>
+  <div class="mt-10 tracking-widest">•••• •••• •••• 0000</div>
+  <div class="text-sm mt-5">CINTHIA REGINA MOREIRA</div>
+  <div class="text-xs mt-3 opacity-70">CARTÃO</div>
+ </div>
+
+</section>
+
+<!-- EXTRATO -->
+<section id="statement" class="screen max-w-2xl mx-auto">
+
+ <button onclick="go('home')" class="blue font-bold mb-5">
+  ← Voltar
+ </button>
+
+ <h1 class="text-2xl font-bold">Extrato da conta</h1>
+
+ <div class="card p-5 mt-6">
+  <p class="text-sm text-slate-500">Saldo atual</p>
+  <div id="statementBalance" class="text-3xl font-bold mt-2">
+   R$ 8.450,00
+  </div>
+
+  <div class="border-t mt-5 pt-4">
+   <div id="statementHistory" class="text-sm text-slate-400">
+    Nenhuma movimentação.
+   </div>
+  </div>
+ </div>
+
+</section>
+
+</main>
+
+<!-- COMPROVANTE -->
+<section id="receipt" class="screen">
+
+ <div class="receipt">
+
+  <div class="receipt-header">
+
+      <div class="receipt-logo"><img style="
+    width: 119px;
+" src="lgw.png"></div>
+   <h1 class="receipt-heading">Comprovante de Pix</h1>
+
+   <div class="pb-2">
+  
+   </div>
+
+  </div>
+
+  <div class="zigzag"></div>
+
+  <div class="receipt-body">
+
+   <!-- PIX ENVIADO -->
+   <div class="receipt-section">
+
+    <h2 class="receipt-title">Pix enviado</h2>
+
+    <div id="receiptDate" class="receipt-date"></div>
+
+    <div class="receipt-row mt-4">
+     <span class="receipt-label">Valor</span>
+     <span id="receiptValue" class="receipt-value text-xl"></span>
+    </div>
+
+   </div>
+
+   <!-- RECEBEDOR -->
+   <div class="receipt-section">
+
+    <h2 class="receipt-title">Recebedor</h2>
+
+    <div class="receipt-row">
+     <span class="receipt-label">Nome</span>
+     <span id="receiptName" class="receipt-value"></span>
+    </div>
+
+    <div class="receipt-row">
+     <span class="receipt-label">Instituição</span>
+     <span id="receiptBank" class="receipt-value"></span>
+    </div>
+
+   </div>
+
+   <!-- PAGADOR -->
+   <div class="receipt-section">
+
+    <h2 class="receipt-title">Pagador</h2>
+
+    <div class="receipt-row">
+     <span class="receipt-label">Nome</span>
+     <span class="receipt-value">Cinthia Regina Moreira</span>
+    </div>
+
+    <div class="receipt-row">
+     <span class="receipt-label">CPF</span>
+     <span class="receipt-value">***.842.848-**</span>
+    </div>
+
+    <div class="receipt-row">
+     <span class="receipt-label">Instituição</span>
+     <span class="receipt-value">CAIXA ECONÔMICA FEDERAL</span>
+    </div>
+
+   </div>
+
+   <!-- DADOS DA TRANSAÇÃO -->
+   <div class="receipt-section mb-0">
+
+    <h2 class="receipt-title">Dados da transação</h2>
+
+    <div class="receipt-row">
+     <span class="receipt-label">Situação</span>
+     <span class="receipt-value font-bold">Aprovada</span>
+    </div>
+
+    <div class="receipt-row">
+     <span class="receipt-label">ID transação</span>
+     <span id="receiptId" class="receipt-value"></span>
+    </div>
+
+    <div class="receipt-row">
+     <span class="receipt-label">Chave de segurança</span>
+     <span class="receipt-value">-000000000</span>
+    </div>
+
+    <div class="receipt-row">
+     <span class="receipt-label">Chave Pix</span>
+     <span id="receiptKey" class="receipt-value"></span>
+    </div>
+
+   </div>
+
+  </div>
+
+  <div class="zigzag"></div>
+
+  <!-- RODAPÉ -->
+  <div class="receipt-footer">
+
+
+   <p>
+    Em caso de dúvidas, entre em contato através dos nossos canais de atendimento e informe o ID da transação presente neste comprovante.
+   </p>
+
+   <p class="mt-6">
+    ALO CAIXA: 404 0104 (Capitais e regiões metropolitanas )
+     
+   </p>
+
+   <p class="text-xs opacity-80 mt-5">(Demais regiões ). 
+    ALo CAIXA: 104 0104 (Demais regiões ).
+   </p>
+      <p class="text-xs opacity-80 mt-5">(Demais regiões ). 
+    CAIXA: 0800 786 2402 (Pessoas com deficiência auditiva)
+   </p>
+
+  </div>
+
+ </div>
+
+ <div class="max-w-2xl mx-auto p-5 flex gap-3 no-print">
+
+  <button onclick="window.print()"
+   class="primary flex-1 rounded-lg p-4 font-bold">
+   <i data-lucide="printer" class="inline w-4"></i>
+    Comprovante
+  </button>
+<button
+  type="button"
+  onclick="openImage()"
+  class="w-full bg-[#005CA9] text-white p-4 rounded-xl font-bold"
+>
+  <i data-lucide="image" class="inline w-5 h-5 mr-2"></i>
+  GERAR IMAGEM
+</button>
+  <button onclick="go('home')"
+   class="bg-white border rounded-lg flex-1 p-4 font-bold">
+   Início
+  </button>
+
+ </div>
+
+</section>
+
+<script>
+
+/* ==================================
+   DADOS
+================================== */
+
+let balance=8450;
+
+let selected={
+ name:'',
+ key:'',
+ bank:''
+};
+
+let movements=[];
+
+const defaultContacts=[
+ {
+  name:'Fernando Becker Junior',
+  key:'+5511943685660',
+  bank:'NU PAGAMENTOS S.A.'
+ },
+ {
+  name:'Maria Oliveira',
+  key:'maria@demo.com',
+  bank:'BANCO DO BRASIL S.A.'
+ },
+ {
+  name:'João Pedro',
+  key:'11900000000',
+  bank:'ITAÚ UNIBANCO S.A.'
+ }
+];
+
+let contacts;
+
+try{
+ const saved=JSON.parse(localStorage.getItem('pixContacts'));
+
+ contacts=Array.isArray(saved)
+  ? saved
+  : defaultContacts;
+
+}catch{
+ contacts=defaultContacts;
+}
+
+/* ==================================
+   NAVEGAÇÃO
+================================== */
+
+function go(id){
+
+ document.querySelectorAll('.screen').forEach(el=>{
+  el.classList.remove('active');
+ });
+
+ document.getElementById(id).classList.add('active');
+
+ window.scrollTo(0,0);
+
+ updateIcons();
+}
+
+function updateIcons(){
+ if(window.lucide){
+  lucide.createIcons();
+ }
+}
+
+/* ==================================
+   UTILITÁRIOS
+================================== */
+
+function money(value){
+
+ return Number(value).toLocaleString('pt-BR',{
+  style:'currency',
+  currency:'BRL'
+ });
+
+}
+
+function escapeHTML(value){
+
+ return String(value).replace(/[&<>"']/g,char=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#039;'
+ })[char]);
+
+}
+
+/* ==================================
+   CRUD DE CONTATOS
+================================== */
+
+function saveContacts(){
+
+ localStorage.setItem(
+  'pixContacts',
+  JSON.stringify(contacts)
+ );
+
+}
+
+function addContact(){
+
+ const name=document.getElementById('contactName').value.trim();
+
+ const key=document.getElementById('contactKey').value.trim();
+
+ const bank=document.getElementById('contactBank').value.trim();
+
+ if(!name||!key||!bank){
+
+  alert('Preencha nome, chave PIX e instituição.');
+
+  return;
+ }
+
+ const exists=contacts.some(c=>
+  c.key.toLowerCase()===key.toLowerCase()
+ );
+
+ if(exists){
+
+  alert('Essa chave já está cadastrada.');
+
+  return;
+ }
+
+ contacts.unshift({
+  name,
+  key,
+  bank
+ });
+
+ saveContacts();
+
+ document.getElementById('contactName').value='';
+ document.getElementById('contactKey').value='';
+ document.getElementById('contactBank').value='';
+
+ renderContacts();
+
+}
+
+function deleteContact(index){
+
+ if(!confirm('Deseja excluir este contato?')){
+  return;
+ }
+
+ contacts.splice(index,1);
+
+ saveContacts();
+
+ renderContacts();
+
+}
+
+function renderContacts(){
+
+ const list=document.getElementById('contacts');
+
+ list.innerHTML='';
+
+ document.getElementById('contactCount').textContent=
+  contacts.length+' contato(s)';
+
+ if(!contacts.length){
+
+  list.innerHTML=`
+   <div class="text-center text-sm text-slate-400 py-6">
+    Nenhum contato cadastrado.
+   </div>
+  `;
+
+  return;
+ }
+
+ contacts.forEach((contact,index)=>{
+
+  const item=document.createElement('div');
+
+  item.className='card p-4 flex items-center gap-3';
+
+  const avatar=document.createElement('div');
+
+  avatar.className=
+   'rounded-full w-11 h-11 flex items-center justify-center font-bold shrink-0';
+
+  avatar.style.cssText=
+   'background:#EAF3FA;color:#005CA9';
+
+  avatar.textContent=
+   contact.name.charAt(0).toUpperCase();
+
+  const info=document.createElement('button');
+
+  info.className='flex-1 min-w-0 text-left';
+
+  const name=document.createElement('div');
+
+  name.className='font-bold text-sm';
+
+  name.textContent=contact.name;
+
+  const key=document.createElement('div');
+
+  key.className='text-xs text-slate-400 mt-1 break-all';
+
+  key.textContent=contact.key;
+
+  const bank=document.createElement('div');
+
+  bank.className='text-xs blue mt-1';
+
+  bank.textContent=contact.bank||'Instituição não informada';
+
+  info.append(name,key,bank);
+
+  info.onclick=()=>choose(
+   contact.name,
+   contact.key,
+   contact.bank
+  );
+
+  const remove=document.createElement('button');
+
+  remove.className='contact-remove';
+
+  remove.innerHTML=
+   '<i data-lucide="trash-2" class="w-4 h-4"></i>';
+
+  remove.title='Excluir contato';
+
+  remove.onclick=()=>deleteContact(index);
+
+  item.append(avatar,info,remove);
+
+  list.append(item);
+
+ });
+
+ updateIcons();
+
+}
+
+/* ==================================
+   SELEÇÃO DO CONTATO
+================================== */
+
+function choose(name,key,bank=''){
+
+ selected={
+  name,
+  key,
+  bank:bank||'Instituição não informada'
+ };
+
+ document.getElementById('key').value=key;
+
+ document.getElementById('recipient').textContent=name;
+
+ document.getElementById('recipientKey').textContent=key;
+
+ document.getElementById('recipientBank').textContent=selected.bank;
+
+ document.getElementById('available').textContent=money(balance);
+
+ go('amount');
+
+}
+
+/* ==================================
+   CHAVE PIX MANUAL
+================================== */
+
+function selectKey(){
+
+ const key=document.getElementById('key').value.trim();
+
+ if(!key){
+
+  alert('Informe uma chave PIX.');
+
+  return;
+ }
+
+ choose(
+  'Destinatário demonstrativo',
+  key,
+  'Instituição não identificada'
+ );
+
+}
+
+/* ==================================
+   VALOR E REVISÃO
+================================== */
+
+function nextReview(){
+
+ const value=Number(
+  document.getElementById('amountValue').value
+ );
+
+ if(!Number.isFinite(value)||value<=0){
+
+  alert('Informe um valor válido.');
+
+  return;
+ }
+
+ if(value>balance){
+
+  alert('Saldo insuficiente.');
+
+  return;
+ }
+
+ document.getElementById('reviewValue').textContent=money(value);
+
+ document.getElementById('reviewName').textContent=selected.name;
+
+ document.getElementById('reviewKey').textContent=selected.key;
+
+ document.getElementById('reviewBank').textContent=selected.bank;
+
+ go('review');
+
+}
+
+/* ==================================
+   CONCLUIR SIMULAÇÃO
+================================== */
+
+function finish(){
+
+ const value=Number(
+  document.getElementById('amountValue').value
+ );
+
+ if(!Number.isFinite(value)||value<=0||value>balance){
+
+  alert('Valor inválido. Confira o saldo.');
+
+  return;
+ }
+
+ balance-=value;
+
+ const date=new Date();
+
+ const id='DEMO-'+date.getTime();
+
+ document.getElementById('balance').textContent=money(balance);
+
+ document.getElementById('statementBalance').textContent=money(balance);
+
+ document.getElementById('receiptValue').textContent=money(value);
+
+ document.getElementById('receiptName').textContent=selected.name;
+
+ document.getElementById('receiptBank').textContent=selected.bank;
+
+ document.getElementById('receiptKey').textContent=selected.key;
+
+ document.getElementById('receiptDate').textContent=
+  date.toLocaleString('pt-BR');
+
+ document.getElementById('receiptId').textContent=id;
+
+ movements.unshift({
+  name:selected.name,
+  value,
+  date:date.toLocaleString('pt-BR')
+ });
+
+ renderHistory();
+
+ go('receipt');
+
+}
+
+/* ==================================
+   HISTÓRICO
+================================== */
+
+function renderHistory(){
+
+ const html=movements.map(m=>`
+
+  <div class="flex justify-between gap-3 py-4 border-b">
+
+   <div>
+    <div class="font-bold text-slate-700">PIX simulado</div>
+    <div class="text-xs text-slate-400">${escapeHTML(m.name)}</div>
+    <div class="text-xs text-slate-400">${m.date}</div>
+   </div>
+
+   <div class="font-bold text-red-600 whitespace-nowrap">
+    - ${money(m.value)}
+   </div>
+
+  </div>
+
+ `).join('');
+
+ document.getElementById('history').innerHTML=
+  html||'Nenhuma movimentação registrada.';
+
+ document.getElementById('statementHistory').innerHTML=
+  html||'Nenhuma movimentação registrada.';
+
+}
+function openImage() {
+    var receipt = document.querySelector('#receipt .receipt');
+
+    if (!receipt) {
+        alert('Comprovante não encontrado.');
+        return;
+    }
+
+    if (typeof html2canvas !== 'function') {
+        alert('Biblioteca html2canvas não carregada.');
+        return;
+    }
+
+    var tab = window.open('', '_blank');
+
+    if (!tab) {
+        alert('Permita a abertura de novas guias.');
+        return;
+    }
+
+    html2canvas(receipt, {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        useCORS: true
+    }).then(function(canvas) {
+        var image = canvas.toDataURL('image/png');
+
+        var img = tab.document.createElement('img');
+
+        img.src = image;
+        img.style.maxWidth = '100%';
+        img.style.height = 'auto';
+
+        tab.document.title = 'Comprovante PIX';
+        tab.document.body.style.margin = '0';
+        tab.document.body.style.padding = '15px';
+        tab.document.body.style.textAlign = 'center';
+        tab.document.body.style.background = '#f3f5f8';
+
+        tab.document.body.appendChild(img);
+
+    }).catch(function(error) {
+        tab.close();
+        console.error(error);
+        alert('Erro ao gerar imagem: ' + error.message);
+    });
+}
+/* ==================================
+   INICIALIZAÇÃO
+================================== */
+
+renderContacts();
+
+renderHistory();
+
+updateIcons();
+
+
+</script>
+
+</body>
+</html>
