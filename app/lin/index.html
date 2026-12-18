@@ -870,6 +870,8 @@ button{cursor:pointer;transition:.2s}
 
 <script>
 
+
+
 /* ==================================
    DADOS
 ================================== */
@@ -1127,16 +1129,16 @@ function renderContacts(){
 function choose(name,key,bank=''){
 
  selected={
-  name,
-  key,
-  bank:bank||'Instituição não informada'
+  name:name.trim(),
+  key:key.trim(),
+  bank:bank.trim()||'Instituição não informada'
  };
 
- document.getElementById('key').value=key;
+ document.getElementById('key').value=selected.key;
 
- document.getElementById('recipient').textContent=name;
+ document.getElementById('recipient').textContent=selected.name;
 
- document.getElementById('recipientKey').textContent=key;
+ document.getElementById('recipientKey').textContent=selected.key;
 
  document.getElementById('recipientBank').textContent=selected.bank;
 
@@ -1234,6 +1236,7 @@ function finish(){
 
  document.getElementById('receiptValue').textContent=money(value);
 
+ // Dados informados na simulação
  document.getElementById('receiptName').textContent=selected.name;
 
  document.getElementById('receiptBank').textContent=selected.bank;
@@ -1247,6 +1250,8 @@ function finish(){
 
  movements.unshift({
   name:selected.name,
+  key:selected.key,
+  bank:selected.bank,
   value,
   date:date.toLocaleString('pt-BR')
  });
@@ -1288,7 +1293,13 @@ function renderHistory(){
   html||'Nenhuma movimentação registrada.';
 
 }
+
+/* ==================================
+   GERAR IMAGEM DO COMPROVANTE
+================================== */
+
 function openImage() {
+
     var receipt = document.querySelector('#receipt .receipt');
 
     if (!receipt) {
@@ -1313,6 +1324,7 @@ function openImage() {
         backgroundColor: '#ffffff',
         useCORS: true
     }).then(function(canvas) {
+
         var image = canvas.toDataURL('image/png');
 
         var img = tab.document.createElement('img');
@@ -1330,11 +1342,15 @@ function openImage() {
         tab.document.body.appendChild(img);
 
     }).catch(function(error) {
+
         tab.close();
         console.error(error);
         alert('Erro ao gerar imagem: ' + error.message);
+
     });
+
 }
+
 /* ==================================
    INICIALIZAÇÃO
 ================================== */
@@ -1345,8 +1361,9 @@ renderHistory();
 
 updateIcons();
 
+  </script>
+  
 
-</script>
 
 </body>
 </html>
